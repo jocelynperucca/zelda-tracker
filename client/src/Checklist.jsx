@@ -7,6 +7,7 @@ import NextItem from './NextItem'
 const TYPE_ORDER = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
+  'Hidden Skill', 'Poe Soul', 'Golden Bug',
 ]
 const typeRank = (type) => (TYPE_ORDER.includes(type) ? TYPE_ORDER.indexOf(type) : TYPE_ORDER.length)
 // "Heart Piece" -> "heart-piece", used for the color of each type

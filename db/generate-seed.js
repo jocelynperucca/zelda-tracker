@@ -11,14 +11,16 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// Add game #2 here later, with its own CSV.
 const GAMES = [
   { title: 'Ocarina of Time', shortName: 'OoT', year: 1998, console: 'Nintendo 64', csv: 'db/data/oot.csv' },
+  { title: 'Twilight Princess', shortName: 'TP', year: 2006, console: 'GameCube / Wii', csv: 'db/data/tp.csv' },
 ];
 
+// New types go at the END so existing type ids don't change.
 const ITEM_TYPES = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
+  'Hidden Skill', 'Poe Soul', 'Golden Bug',
 ];
 
 const sql = (v) => (v === null || v === '' ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);

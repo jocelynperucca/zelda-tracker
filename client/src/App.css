@@ -276,6 +276,9 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 .type-inventory-item { --tc: var(--t-inventory-item); }
 .type-equipment { --tc: var(--t-equipment); }
 .type-upgrade { --tc: var(--t-upgrade); }
+.type-hidden-skill { --tc: var(--t-hidden-skill); }
+.type-poe-soul { --tc: var(--t-poe-soul); }
+.type-golden-bug { --tc: var(--t-golden-bug); }
 
 /* ---------- view toggle ---------- */
 .mode-toggle {
