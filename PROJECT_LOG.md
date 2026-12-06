@@ -22,7 +22,7 @@ A web app for tracking collectible items across *The Legend of Zelda* games. The
 - [x] Filter / search items by category (heart pieces, bottles, upgrades, etc.)
 - [x] Notes on items (where it is found)
 - [ ] Item icons / images
-- [ ] Mobile-friendly layout
+- [x] Mobile-friendly layout
 
 ### Tech stack
 | Layer | Choice | Why |
@@ -69,6 +69,11 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
   - Result: **181 of 188 rows verified** against at least two sources. The other 7 are Heart Pieces with only one source.
 - **Type filter and "Hide collected"** on the checklist. The Type dropdown shows each type's count (e.g. "Poe Soul (0/60)") and opens the matching locations. "Hide collected" hides checked items without opening every location. That was a bug I caught while testing.
 - **Two-user test:** a temporary account checked 2 TP items. The other accounts' progress didn't change, and deleting the test account removed its rows (`ON DELETE CASCADE`).
+- **All 100 OoT Gold Skulltulas**, so OoT matches TP's Poe Souls and Golden Bugs (OoT is now **212 items**). I used Zelda Central's guide checked against Thonky's list, for the original N64 locations (a Switch 2 remake moves 5 of them). 94 are confirmed by both; the 6 where they disagree are marked `verified=no`, with both versions in the hint. I also added Haunted Wasteland as a location, and renamed two Heart Pieces that were both called "Waterfall Ledge".
+- **Search box** on the checklist. It searches item names, hints and location names, and works together with the Type filter and Hide collected.
+- **Mobile layout check:** took screenshots at phone widths (390px and 320px) in a headless browser.
+  - Found a bug: on phones the Progress panel floated over the checklist. The phone rule that turns off `position: sticky` came *earlier* in `App.css` than the sticky rule, so the sticky one won (same specificity, later rule wins).
+  - On phones the panel now sits below the list, the header stays on one line, and nothing scrolls sideways.
 
 **What I learned / decided**
 - **The schema didn't change at all for game #2.** A new game was just a new CSV and three new rows in `item_types`. Per-game numbering and the composite keys made that possible.
@@ -82,7 +87,7 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 **Next steps**
 - README setup steps and the final report (due Dec 10).
 - Collaboration hours for the Collaboration and Reviews PDF.
-- Maybe: Gold Skulltulas for OoT, to match TP's Poe Souls and Golden Bugs.
+- Check the remaining unverified rows (7 TP Heart Pieces and 6 OoT Skulltulas) if there's time.
 
 ### 2026-11-29 — Presentation: database slides (3.5 hr)
 
