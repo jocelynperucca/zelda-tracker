@@ -16,6 +16,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 - **Progress panel:** shows a counter for each item type (e.g. Heart Piece 12 / 45) plus an overall count.
 - **Search, Type filter and Hide collected:** find an item by name, hint or place, or show only one type.
 - **Show next item:** shows one card at a time with the next item you haven't collected in playthrough order. You can mark it with Got it, Undo or Skip for now.
+- **Spoiler-free hints:** set hints to Show, Tap to reveal, or Off. When hints are hidden, search skips hint text so it can't give anything away. The setting is remembered on each device.
 - **Works on phones.** The layout switches to one column on narrow screens.
 
 ## Tech stack

@@ -3,11 +3,17 @@ import { api } from './api'
 import ProgressRing from './ProgressRing'
 import NextItem from './NextItem'
 import SaveBar from './SaveBar'
+import Hint from './Hint'
 
 // Remember which save was last open for each game (per device; falls back to the most recent save)
 const saveKey = (gameId) => `zeldaTrackerSave:${gameId}`
 const readSave = (gameId) => { try { return Number(localStorage.getItem(saveKey(gameId))) || null } catch { return null } }
 const writeSave = (gameId, id) => { try { localStorage.setItem(saveKey(gameId), String(id)) } catch { /* storage blocked */ } }
+
+// Spoiler-free play: 'show' = hints visible, 'tap' = tap each one to reveal it, 'off' = no hints
+const HINT_KEY = 'zeldaTrackerHints'
+const readHintMode = () => { try { return localStorage.getItem(HINT_KEY) || 'show' } catch { return 'show' } }
+const writeHintMode = (mode) => { try { localStorage.setItem(HINT_KEY, mode) } catch { /* storage blocked */ } }
 
 // Order of the counters in the Progress panel
 const TYPE_ORDER = [
@@ -28,6 +34,14 @@ function Checklist({ gameId, onBack, onAuthError }) {
   const [typeFilter, setTypeFilter] = useState('All') // show only one item type in the list
   const [hideCollected, setHideCollected] = useState(false)
   const [query, setQuery] = useState('') // search by item name, hint or location
+  const [hintMode, setHintMode] = useState(readHintMode)
+  const [revealed, setRevealed] = useState(() => new Set()) // itemNos whose hint was tapped open
+  const reveal = (itemNo) => setRevealed((prev) => new Set(prev).add(itemNo))
+  function changeHintMode(next) {
+    setHintMode(next)
+    writeHintMode(next)
+    setRevealed(new Set()) // switching modes hides any hints you had tapped open
+  }
 
   const handleError = useCallback(
     (err) => (err.status === 401 ? onAuthError() : setError(err.message)),
@@ -128,8 +142,9 @@ function Checklist({ gameId, onBack, onAuthError }) {
 
   // The list only shows items that pass the filters; locations with nothing left are hidden.
   const q = query.trim().toLowerCase()
+  // Hints are only searched when they're shown, so a search can't spoil where something is
   const matches = (item, loc) =>
-    !q || [item.name, item.hint ?? '', loc.name].some((text) => text.toLowerCase().includes(q))
+    !q || [item.name, hintMode === 'show' ? item.hint ?? '' : '', loc.name].some((text) => text.toLowerCase().includes(q))
   const shows = (item, loc) =>
     (typeFilter === 'All' || item.type === typeFilter) && !(hideCollected && item.collected) && matches(item, loc)
   const visibleLocations = data.locations
@@ -159,27 +174,37 @@ function Checklist({ gameId, onBack, onAuthError }) {
         onRename={renameSave}
         onDelete={(id) => deleteSave(id).catch((err) => { handleError(err); throw err })}
       />
-      <div className="mode-toggle" role="group" aria-label="View">
-        <button className={mode === 'list' ? 'active' : ''} aria-pressed={mode === 'list'} onClick={() => setMode('list')}>
-          Full list
-        </button>
-        <button className={mode === 'next' ? 'active' : ''} aria-pressed={mode === 'next'} onClick={() => setMode('next')}>
-          Show next item
-        </button>
+      <div className="view-row">
+        <div className="mode-toggle" role="group" aria-label="View">
+          <button className={mode === 'list' ? 'active' : ''} aria-pressed={mode === 'list'} onClick={() => setMode('list')}>
+            Full list
+          </button>
+          <button className={mode === 'next' ? 'active' : ''} aria-pressed={mode === 'next'} onClick={() => setMode('next')}>
+            Show next item
+          </button>
+        </div>
+        <label className="hint-mode">
+          Hints{' '}
+          <select value={hintMode} onChange={(e) => changeHintMode(e.target.value)}>
+            <option value="show">Show</option>
+            <option value="tap">Tap to reveal</option>
+            <option value="off">Off (no spoilers)</option>
+          </select>
+        </label>
       </div>
       {error && <p className="error">{error}</p>}
 
       <div className="checklist-layout">
         {mode === 'next' ? (
           // key: switching saves starts "Show next item" fresh (clears skips and Undo)
-          <NextItem key={playthroughId} locations={data.locations} onToggle={toggle} />
+          <NextItem key={playthroughId} locations={data.locations} onToggle={toggle} hintMode={hintMode} />
         ) : (
         <div className="locations">
           <div className="filters">
             <input
               type="search"
               className="search"
-              placeholder="Search items, hints or places"
+              placeholder={hintMode === 'show' ? 'Search items, hints or places' : 'Search items or places'}
               aria-label="Search items"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -230,7 +255,7 @@ function Checklist({ gameId, onBack, onAuthError }) {
                         <span className="box" aria-hidden="true" />
                         <span className="item-text">
                           <span className="item-name">{item.name}</span>
-                          {item.hint && <span className="hint">{item.hint}</span>}
+                          <Hint hint={item.hint} mode={hintMode} revealed={revealed.has(item.itemNo)} onReveal={() => reveal(item.itemNo)} />
                         </span>
                         <span className={`type-tag ${typeClass(item.type)}`}>{item.type}</span>
                       </label>

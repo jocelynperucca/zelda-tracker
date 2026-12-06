@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import Triforce from './Triforce'
+import Hint from './Hint'
 
 const typeClass = (type) => 'type-' + type.toLowerCase().replace(/[^a-z]+/g, '-')
 
 // "Show next item" mode: one card with the first item you haven't collected,
 // in playthrough order (locations come from the API already sorted by
 // location_no, then sort_order).
-function NextItem({ locations, onToggle }) {
+function NextItem({ locations, onToggle, hintMode = 'show' }) {
   const [skipped, setSkipped] = useState([]) // itemNos skipped this session
   const [last, setLast] = useState(null) // the item just collected, for Undo
+  const [revealedNo, setRevealedNo] = useState(null) // in 'tap' mode, the card whose hint was tapped open
 
   const ordered = locations.flatMap((loc) => loc.items.map((item) => ({ ...item, locationName: loc.name })))
   const remaining = ordered.filter((item) => !item.collected)
@@ -75,7 +77,15 @@ function NextItem({ locations, onToggle }) {
         </div>
         <h2 className="next-name">{next.name}</h2>
         <span className={`type-tag ${typeClass(next.type)}`}>{next.type}</span>
-        {next.hint && <p className="next-hint">{next.hint}</p>}
+        <p className="next-hint">
+          <Hint
+            hint={next.hint}
+            mode={hintMode}
+            revealed={revealedNo === next.itemNo} // a new card starts hidden again
+            onReveal={() => setRevealedNo(next.itemNo)}
+            className=""
+          />
+        </p>
         <div className="next-actions">
           <button className="primary" onClick={collect}>Got it</button>
           <button className="secondary" onClick={skip}>Skip for now</button>

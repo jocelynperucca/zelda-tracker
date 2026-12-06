@@ -310,6 +310,35 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 .mode-toggle button:hover { color: var(--text); }
 .mode-toggle button.active { background: var(--gold); color: #1b1405; }
 
+/* ---------- view row: mode toggle + hint setting ---------- */
+.view-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: 18px;
+}
+.view-row .mode-toggle { margin-bottom: 0; }
+.hint-mode { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+.hint-mode select {
+  margin-left: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.hint-mode select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+button.link.reveal-hint {
+  display: block;
+  padding: 2px 0;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.next-hint:empty { display: none; }
+.next-hint button.link.reveal-hint { font-size: 1rem; }
+
 /* ---------- saves (playthroughs) ---------- */
 .save-bar {
   display: flex;
