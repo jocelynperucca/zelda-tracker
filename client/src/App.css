@@ -88,7 +88,13 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
   font-size: 1.1rem;
   padding: 0;
 }
-.user { display: flex; align-items: center; gap: 6px; }
+.brand, .user button { white-space: nowrap; }
+.user { display: flex; align-items: center; gap: 6px; min-width: 0; }
+@media (max-width: 520px) {
+  .brand { font-size: 0.95rem; gap: 8px; }
+  .user-pill { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 360px) { .user-pill { display: none; } }
 .user-pill {
   border: 1px solid var(--border-gold);
   border-radius: 999px;
@@ -181,7 +187,9 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 }
 @media (max-width: 760px) {
   .checklist-layout { grid-template-columns: minmax(0, 1fr); }
-  .progress { position: static; order: -1; }
+  /* Extra class so this beats the sticky .progress rule further down the file.
+     On phones the panel sits below the list, so the checklist comes first. */
+  .checklist-layout .progress { position: static; }
 }
 
 .location { margin-bottom: 10px; overflow: hidden; }
@@ -322,7 +330,21 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
   color: var(--text);
   font: inherit;
 }
-.filters select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.filters .search {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+.filters .search::placeholder { color: var(--muted); }
+.filters select:focus-visible,
+.filters .search:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.result-count { margin: -4px 0 12px; font-size: 0.9rem; }
 .filters .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .filters .check input { accent-color: var(--gold); width: 16px; height: 16px; }
 

@@ -19,6 +19,7 @@ function Checklist({ gameId, onBack, onAuthError }) {
   const [mode, setMode] = useState('list') // 'list' = full checklist, 'next' = one item at a time
   const [typeFilter, setTypeFilter] = useState('All') // show only one item type in the list
   const [hideCollected, setHideCollected] = useState(false)
+  const [query, setQuery] = useState('') // search by item name, hint or location
 
   useEffect(() => {
     api(`/games/${gameId}/items`)
@@ -71,12 +72,17 @@ function Checklist({ gameId, onBack, onAuthError }) {
   const types = Object.keys(counts).sort((a, b) => typeRank(a) - typeRank(b))
 
   // The list only shows items that pass the filters; locations with nothing left are hidden.
-  const shows = (item) => (typeFilter === 'All' || item.type === typeFilter) && !(hideCollected && item.collected)
+  const q = query.trim().toLowerCase()
+  const matches = (item, loc) =>
+    !q || [item.name, item.hint ?? '', loc.name].some((text) => text.toLowerCase().includes(q))
+  const shows = (item, loc) =>
+    (typeFilter === 'All' || item.type === typeFilter) && !(hideCollected && item.collected) && matches(item, loc)
   const visibleLocations = data.locations
-    .map((loc) => ({ ...loc, shown: loc.items.filter(shows) }))
+    .map((loc) => ({ ...loc, shown: loc.items.filter((item) => shows(item, loc)) }))
     .filter((loc) => loc.shown.length > 0)
-  // Picking a type opens the matching locations; "Hide collected" leaves them as they are.
-  const filtering = typeFilter !== 'All'
+  const shownCount = visibleLocations.reduce((n, loc) => n + loc.shown.length, 0)
+  // Searching or picking a type opens the matching locations; "Hide collected" leaves them as they are.
+  const filtering = typeFilter !== 'All' || q !== ''
 
   return (
     <section>
@@ -104,6 +110,14 @@ function Checklist({ gameId, onBack, onAuthError }) {
         ) : (
         <div className="locations">
           <div className="filters">
+            <input
+              type="search"
+              className="search"
+              placeholder="Search items, hints or places"
+              aria-label="Search items"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
             <label>
               Type{' '}
               <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
@@ -118,8 +132,13 @@ function Checklist({ gameId, onBack, onAuthError }) {
               Hide collected
             </label>
           </div>
+          {q && visibleLocations.length > 0 && (
+            <p className="muted result-count">{shownCount} {shownCount === 1 ? 'item' : 'items'} match “{query.trim()}”</p>
+          )}
           {visibleLocations.length === 0 && (
-            <p className="muted">{hideCollected ? 'Everything here is collected!' : 'No items match.'}</p>
+            <p className="muted">
+              {q ? `No items match “${query.trim()}”.` : hideCollected ? 'Everything here is collected!' : 'No items match.'}
+            </p>
           )}
           {visibleLocations.map((loc) => {
             // Counts follow the Type filter (but not "Hide collected", so you still see 3 / 5).
