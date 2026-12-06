@@ -50,14 +50,14 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-11-23 | 1.5 | API routes, login, game list, checklist with collect/uncollect |
 | 2026-11-27 | 2.0 | Presentation deck, Zelda redesign, "Show next item" feature |
 | 2026-11-29 | 3.5 | Presentation: database slides and rewording |
-| 2026-12-06 | 1.0 | Twilight Princess (188 items), type filter, two-user test |
-| **Total** | **14.5** | |
+| 2026-12-06 | 2.0 | Twilight Princess (188 items), OoT Gold Skulltulas, filter, search, mobile check |
+| **Total** | **15.5** | |
 
 ---
 
 ## Log Entries
 
-### 2026-12-06 — Twilight Princess, type filter and two-user test (1.0 hr)
+### 2026-12-06 — Twilight Princess, Gold Skulltulas, search and mobile layout (2.0 hr)
 
 **What I did**
 - **Chose game #2: Twilight Princess**, and decided to include everything: 45 Heart Pieces, 8 Heart Containers, 4 Bottles, 7 Hidden Skills, 60 Poe Souls, 24 Golden Bugs, Fused Shadows, Mirror Shards, and the main items, equipment and upgrades. That's **188 items across 29 locations** in playthrough order (`db/data/tp.csv`).
