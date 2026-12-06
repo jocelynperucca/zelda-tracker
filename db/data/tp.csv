@@ -54,10 +54,10 @@ Kakariko Gorge,Poe Soul,Poe Soul - Cliff by the Gorge,As a wolf at night: near a
 Kakariko Gorge,Poe Soul,Poe Soul - Gorge Lantern Cavern,As a wolf: inside the Lantern Cavern southwest of Kakariko Gorge (southeast on Wii),yes
 Kakariko Gorge,Golden Bug,Golden Pill Bug (Male),In Kakariko Gorge,yes
 Kakariko Gorge,Golden Bug,Golden Pill Bug (Female),In Kakariko Gorge,yes
-Hyrule Field (Eldin),Heart Piece,Heart Piece - Cliff North of Kakariko,Leave Kakariko by the north exit and bomb the boulders on the left; follow the ledges and vines and blow up the boulder above the second vines with a bomb arrow then drop onto the chest,no
-Hyrule Field (Eldin),Heart Piece,Heart Piece - Magnetic Cave,Clawshot the target on a ledge north of the Bridge of Eldin and bomb through to a cave; jump off the ledge and put on the Iron Boots mid-fall to stick to the magnetic wall then walk down to the chest,no
+Hyrule Field (Eldin),Heart Piece,Heart Piece - Cliff North of Kakariko,Leave Kakariko by the north exit and bomb the boulder to reach a ledge; follow the vines and blow up the next boulder with a bomb arrow then drop down onto the chest,yes
+Hyrule Field (Eldin),Heart Piece,Heart Piece - Magnetic Cave,Clawshot the target on the ledge north of the Bridge of Eldin and follow it to a big cave; jump off each ledge and put on the Iron Boots mid-fall to stick to the magnetic wall until you reach the chest,yes
 Hyrule Field (Eldin),Heart Piece,Heart Piece - Bridge of Eldin Owl Statue,After the bridge is restored use the full-power Dominion Rod to walk the Owl Statue to the south end; drop it in front of the ladder and climb up to the chest,yes
-Hyrule Field (Eldin),Heart Piece,Heart Piece - Spinner Track,North of the Bridge of Eldin ride the Spinner rail up the wall then dig down as a wolf and defeat the skeletons for the chest,no
+Hyrule Field (Eldin),Heart Piece,Heart Piece - Spinner Track,North of the Bridge of Eldin near the Hidden Village ride the Spinner rails to a ledge then dig down as a wolf and defeat the skeletons for the chest,yes
 Hyrule Field (Eldin),Golden Bug,Golden Phasmid (Male),On the Bridge of Eldin,yes
 Hyrule Field (Eldin),Golden Bug,Golden Phasmid (Female),On the Bridge of Eldin,yes
 Hyrule Field (Eldin),Golden Bug,Golden Grasshopper (Male),In the field north of Kakariko Village,yes
@@ -165,8 +165,8 @@ Snowpeak Ruins,Poe Soul,Poe Soul - Second Floor Ice,Behind an ice block in the s
 Temple of Time,Inventory Item,Dominion Rod,Defeat the mini-boss Darknut,yes
 Temple of Time,Heart Container,Heart Container - Armogohma,Defeat Armogohma,yes
 Temple of Time,Quest Item,Mirror Shard 3,Defeat Armogohma,yes
-Temple of Time,Heart Piece,Heart Piece - Electric Barrier,In the room with sliding walls and Lizalfos use the Dominion Rod to put a statue on the switch so the barrier drops and you can reach the chest,no
-Temple of Time,Heart Piece,Heart Piece - Two Statues,On floor five put statues on both floor switches in the far south room to make a chest appear in the east alcove,no
+Temple of Time,Heart Piece,Heart Piece - Electric Barrier,On floor five in the room with the electric barrier use the Dominion Rod (or the big statue) to press the switch so the barrier drops and you can reach the chest,yes
+Temple of Time,Heart Piece,Heart Piece - Two Statues,Bring two small statues up the elevator in the spinning mechanism room to reach the southern room on floor five; run statues onto both switches to make the chest appear,yes
 Temple of Time,Heart Piece,Heart Piece - Entrance Owl Statue,Outside the dungeon use the full-power Dominion Rod to move the east Owl Statue at the foot of the stairs and open the chest behind it,yes
 Temple of Time,Poe Soul,Poe Soul - Lobby Statue,In the lobby to the right of the entrance behind a statue you move with the Dominion Rod,yes
 Temple of Time,Poe Soul,Poe Soul - Behind Gold Bars,Behind gold bars in a corridor on the third floor,yes
@@ -179,11 +179,11 @@ Hidden Village,Poe Soul,Poe Soul - Northeast Balcony,As a wolf: on the balcony o
 City in the Sky,Inventory Item,Double Clawshots,Defeat the mini-boss Aeralfos,yes
 City in the Sky,Heart Container,Heart Container - Argorok,Defeat Argorok,yes
 City in the Sky,Quest Item,Mirror Shard 4,Defeat Argorok,yes
-City in the Sky,Heart Piece,Heart Piece - Big Baba Room,In the tall round room with the Big Baba climb to the second floor and cross to the far west side; shuffle along the wall and drop down to the chest,no
+City in the Sky,Heart Piece,Heart Piece - Big Baba Room,In the room with the big Deku plant (Big Baba) climb partway up and shimmy along the wall into the alcove with the chest,yes
 City in the Sky,Heart Piece,Heart Piece - Peahat Chain,On the third floor chain the Double Clawshots along the V of Peahats to the south to reach the chest,yes
 City in the Sky,Poe Soul,Poe Soul - Peahat Wing,In the west wing of the third floor after you climb up with the Peahats,yes
 City in the Sky,Poe Soul,Poe Soul - Before the Boss Key,In the open-ended room before the Boss Key; cross the white vines as a wolf,yes
 Palace of Twilight,Upgrade,Light-Filled Master Sword,In the Palace of Twilight the Master Sword absorbs the power of the Sols and can cut through the dark fog,yes
 Palace of Twilight,Heart Container,Heart Container - Zant,Defeat Zant,yes
-Palace of Twilight,Heart Piece,Heart Piece - Fog Fall Alcove,In the east wing clear the black fog with a Sol and Clawshot up to the chest in the alcove behind it,no
+Palace of Twilight,Heart Piece,Heart Piece - Fog Fall Alcove,In the first room of the palace bring the Sol to clear the black fog then Clawshot up to the chest,yes
 Palace of Twilight,Heart Piece,Heart Piece - Light Platforms,In the first room of the west wing shine a Sol on the dark orb to raise the platforms and ride up to the alcove with the chest,yes
