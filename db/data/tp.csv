@@ -20,7 +20,7 @@ Forest Temple,Heart Container,Heart Container - Diababa,Defeat Diababa,yes
 Forest Temple,Quest Item,Fused Shadow 1,Midna takes it after you defeat Diababa,yes
 Forest Temple,Heart Piece,Heart Piece - Deku Like Bombling,In the big stair room drop a Bombling from the ledge onto the Deku Like below then open the chest in the small room it was guarding,yes
 Forest Temple,Heart Piece,Heart Piece - Four Torches,In the west Tile Worm room cross the bridge and blow out all four torches with the Gale Boomerang to lower the stairs over the chest,yes
-Kakariko Village,Inventory Item,Bomb Bag 1,Barnes sells it at his shop once it reopens,no
+Kakariko Village,Inventory Item,Bomb Bag 1,Buy it at Barnes Bomb Shop for 120 rupees,yes
 Kakariko Village,Inventory Item,Hawkeye,Buy it at Malo Mart after you win Talo's game on the watchtower,no
 Kakariko Village,Equipment,Wooden Shield,Buy it at Malo Mart,no
 Kakariko Village,Equipment,Hylian Shield,Buy it at Malo Mart,no
@@ -63,7 +63,6 @@ Hyrule Field (Eldin),Golden Bug,Golden Phasmid (Female),On the Bridge of Eldin,y
 Hyrule Field (Eldin),Golden Bug,Golden Grasshopper (Male),In the field north of Kakariko Village,yes
 Hyrule Field (Eldin),Golden Bug,Golden Grasshopper (Female),In the field north of Kakariko Village,yes
 Lake Hylia,Hidden Skill,Mortal Draw,Howl at the Howling Stone at Lake Hylia then find the Golden Wolf in Gerudo Desert,yes
-Lake Hylia,Inventory Item,Bomb Bag 2,DRAFT: second Bomb Bag (location to confirm),no
 Lake Hylia,Heart Piece,Heart Piece - Howling Stone Cave,Bomb the cracked wall near the Howling Stone on the south cliff; bring bombs and arrows and a full Lantern and light the torches in the last room for the chest,yes
 Lake Hylia,Heart Piece,Heart Piece - Flight-by-Fowl,Pay Falbi 20 rupees and glide a Cucco to the platform in the middle of the lake; the chest is on the second tier from the top,yes
 Lake Hylia,Heart Piece,Heart Piece - Plumm's Fruit Game,After getting the Master Sword howl at the Hawk Grass by Plumm as a wolf and score over 10000 points in the fruit-popping game,yes
@@ -77,18 +76,19 @@ Lake Hylia,Poe Soul,Poe Soul - Lake Lantern Cavern 2,As a wolf: inside the Lante
 Lake Hylia,Poe Soul,Poe Soul - Lake Lantern Cavern 3,As a wolf: inside the Lantern Cavern south of Lake Hylia,yes
 Lanayru Spring,Heart Piece,Heart Piece - Lanayru Spring,Clawshot up the vines on the east side; go through the door at the top and light the two torches for the chest,yes
 Zora's River,Hidden Skill,Back Slice,Howl at the Howling Stone on Upper Zora's River then find the Golden Wolf in Hyrule Field,yes
-Zora's River,Inventory Item,Bomb Bag 3,DRAFT: Iza gives it to you on Upper Zora's River (to confirm),no
+Zora's River,Inventory Item,Bomb Bag 2,Iza gives it to you after you clear the rocks from the river with Bomb Arrows,yes
+Zora's River,Upgrade,Giant Bomb Bag,Score 25 points on Iza's Rapids Ride; it doubles what every Bomb Bag holds,yes
 Zora's River,Poe Soul,Poe Soul - Zora's River Grass,As a wolf at night: in the southern grassy area,yes
 Zora's River,Golden Bug,Golden Dragonfly (Female),On Zora's River,yes
+Zora's Domain,Inventory Item,Bomb Bag 3,Blow up the Molten Shard with Water Bombs to free the Goron trapped inside and he gives it to you,yes
 Zora's Domain,Poe Soul,Poe Soul - East of the Waterfall,As a wolf at night: on a cliff east of the waterfall,yes
 Zora's Domain,Poe Soul,Poe Soul - North Cliff,As a wolf at night: on a northern cliff,yes
 Zora's Domain,Golden Bug,Golden Dragonfly (Male),In Zora's Domain,yes
 Hyrule Castle Town,Upgrade,Big Wallet,Agitha gives it to you for your first Golden Bug,yes
 Hyrule Castle Town,Upgrade,Giant Wallet,Agitha gives it to you once you've brought her all 24 Golden Bugs,yes
-Hyrule Castle Town,Upgrade,Big Quiver,DRAFT: prize from the STAR game (location to confirm),no
-Hyrule Castle Town,Upgrade,Giant Quiver,DRAFT: prize for beating the harder STAR game (location to confirm),no
-Hyrule Castle Town,Upgrade,Giant Bomb Bag,DRAFT: location to confirm,no
-Hyrule Castle Town,Equipment,Magic Armor,DRAFT: buy it at the Castle Town Malo Mart after it opens (to confirm),no
+Hyrule Castle Town,Upgrade,Big Quiver,Complete the STAR Game in Castle Town for the first time,yes
+Hyrule Castle Town,Upgrade,Giant Quiver,Complete the STAR Game a second time after you get the Double Clawshots,yes
+Hyrule Castle Town,Equipment,Magic Armor,Donate to Malo Mart in Kakariko (1000 rupees for the bridge then 2000 to buy out Chudley's) then buy it at the Castle Town Malo Mart for 598 rupees,yes
 Hyrule Castle Town,Bottle,Bottle - Jovani's Reward,Bring Jovani 20 Poe Souls; it comes filled with Great Fairy's Tears,yes
 Hyrule Castle Town,Hidden Skill,Great Spin,Howl at the Howling Stone in the Hidden Village then find the Golden Wolf in Castle Town's Central Square,yes
 Hyrule Castle Town,Heart Piece,Heart Piece - Hot Spring Water,After the Lakebed Temple and the 1000 rupee Malo Mart donation carry a barrel of hot spring water from Kakariko to the Goron outside Castle Town without breaking it,yes
@@ -172,8 +172,8 @@ Temple of Time,Poe Soul,Poe Soul - Lobby Statue,In the lobby to the right of the
 Temple of Time,Poe Soul,Poe Soul - Behind Gold Bars,Behind gold bars in a corridor on the third floor,yes
 Temple of Time,Poe Soul,Poe Soul - Sixth Floor,At the top of the sixth floor before the Boss Key room,yes
 Temple of Time,Golden Bug,Golden Snail (Female),In the Temple of Time,yes
-Hidden Village,Inventory Item,Horse Call,DRAFT: Impaz gives it to you after you show her Ilia's Charm (to confirm),no
-Hidden Village,Quest Item,Ancient Sky Book,DRAFT: Impaz gives it to you (to confirm),no
+Hidden Village,Inventory Item,Horse Call,Impaz gives you Ilia's Charm; show it to Ilia to bring back her memory and she gives it to you as the Horse Call,yes
+Hidden Village,Quest Item,Ancient Sky Book,Impaz gives it to you after you show her the powerless Dominion Rod,yes
 Hidden Village,Heart Piece,Heart Piece - Cat Hunt,After Ilia's memory returns talk to the Cucco Leader in the big east building as a wolf then talk to all 20 cats,yes
 Hidden Village,Poe Soul,Poe Soul - Northeast Balcony,As a wolf: on the balcony of the northeast house,yes
 City in the Sky,Inventory Item,Double Clawshots,Defeat the mini-boss Aeralfos,yes
