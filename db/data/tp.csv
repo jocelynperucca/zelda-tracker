@@ -1,15 +1,15 @@
 location,type,name,hint,verified
-Ordon Village,Inventory Item,Fishing Rod,Uli gives it to you after you get her cradle back from the monkey,no
-Ordon Village,Inventory Item,Slingshot,Buy it at Sera's Sundries,no
+Ordon Village,Inventory Item,Fishing Rod,Uli gives you her bobber Fishing Rod after you save her cradle from the monkey,yes
+Ordon Village,Inventory Item,Slingshot,Buy it at Sera's Sundries for 30 rupees once her cat comes home,yes
 Ordon Village,Bottle,Bottle - Sera's Cat,Catch fish for Sera's cat so it comes home and Sera gives you a bottle half full of milk,yes
-Ordon Village,Equipment,Wooden Sword,Picked up in Ordon Village on the second day before the trip to Faron Woods,no
-Ordon Village,Equipment,Ordon Sword,As a wolf sneak into Rusl's house and take the sword,no
-Ordon Village,Equipment,Ordon Shield,As a wolf get into Jaggle's house and knock the shield off the wall,no
-Ordon Village,Inventory Item,Iron Boots,Beat Mayor Bo at sumo wrestling in his house (after you first meet the Gorons),no
+Ordon Village,Equipment,Wooden Sword,Rusl gives it to you as a present at the start of the game,yes
+Ordon Village,Equipment,Ordon Sword,As a wolf take it from Rusl's house when Midna asks for a sword,yes
+Ordon Village,Equipment,Ordon Shield,As a wolf get into Jaggle and Pergie's house through the roof and take it off the wall of the storage loft,yes
+Ordon Village,Inventory Item,Iron Boots,Beat Mayor Bo in a sumo match at his house,yes
 Ordon Village,Heart Piece,Heart Piece - Goat Herding,Once Epona is back talk to Fado at Ordon Ranch and herd all the goats into the barn in under 3 minutes,yes
-Faron Woods,Inventory Item,Lantern,Coro gives it to you outside his house in Faron Woods,no
+Faron Woods,Inventory Item,Lantern,Coro gives it to you at his house in Faron Woods,yes
 Faron Woods,Bottle,Bottle - Coro's Lantern Oil,Buy it from Coro in Faron Woods; it comes filled with Lantern Oil,yes
-Faron Woods,Equipment,Hero's Clothes,The Light Spirit Faron gives them to you after you fill the first Vessel of Light,no
+Faron Woods,Equipment,Hero's Clothes,The Light Spirit Faron gives them to you after you return the light to Faron Province,yes
 Faron Woods,Hidden Skill,Ending Blow,Meet the Golden Wolf in Faron Woods on the way to the Forest Temple,yes
 Faron Woods,Hidden Skill,Helm Splitter,Howl at the Howling Stone in Faron Woods then find the Golden Wolf in Hyrule Field,yes
 Faron Woods,Heart Piece,Heart Piece - Torch Cave,In the big clearing take the northeast passage to a cave and light both torches with the Lantern to make a chest appear,yes
@@ -21,16 +21,16 @@ Forest Temple,Quest Item,Fused Shadow 1,Midna takes it after you defeat Diababa,
 Forest Temple,Heart Piece,Heart Piece - Deku Like Bombling,In the big stair room drop a Bombling from the ledge onto the Deku Like below then open the chest in the small room it was guarding,yes
 Forest Temple,Heart Piece,Heart Piece - Four Torches,In the west Tile Worm room cross the bridge and blow out all four torches with the Gale Boomerang to lower the stairs over the chest,yes
 Kakariko Village,Inventory Item,Bomb Bag 1,Buy it at Barnes Bomb Shop for 120 rupees,yes
-Kakariko Village,Inventory Item,Hawkeye,Buy it at Malo Mart after you win Talo's game on the watchtower,no
-Kakariko Village,Equipment,Wooden Shield,Buy it at Malo Mart,no
-Kakariko Village,Equipment,Hylian Shield,Buy it at Malo Mart,no
+Kakariko Village,Inventory Item,Hawkeye,Buy it at Malo Mart for 100 rupees after you finish Talo's bow game,yes
+Kakariko Village,Equipment,Wooden Shield,Buy it at Malo Mart or at the Hot Spring Shop on Death Mountain; it replaces the Ordon Shield if that one burns,yes
+Kakariko Village,Equipment,Hylian Shield,Buy it at Malo Mart for 200 rupees (or from a Goron in Castle Town for 210),yes
 Kakariko Village,Heart Piece,Heart Piece - Talo's Archery,After the Goron Mines climb Talo's watchtower for a bow lesson; hit the pole on the corner of the tall building and Malo gives you the piece,yes
 Kakariko Village,Heart Piece,Heart Piece - Slope above the Spring,Shoot the boulders on the slope above the spring with bomb arrows then pull the piece down with the Gale Boomerang,yes
 Kakariko Village,Poe Soul,Poe Soul - Barnes's Old Supplies,As a wolf at night: where Barnes's explosive supplies used to be,yes
 Kakariko Village,Poe Soul,Poe Soul - Talo's Watchtower,As a wolf at night: right in front of Talo's watchtower,yes
 Kakariko Village,Golden Bug,Golden Ant (Female),In Kakariko Village,yes
-Kakariko Village Graveyard,Equipment,Zora Armor,Follow Queen Rutela's ghost to her grave,no
-Kakariko Village Graveyard,Inventory Item,Coral Earring,Ralis gives it to you at his mother's grave,no
+Kakariko Village Graveyard,Equipment,Zora Armor,Queen Rutela gives it to you after you bring Ralis safely to Kakariko; it is under King Zora's tomb behind the graveyard,yes
+Kakariko Village Graveyard,Inventory Item,Coral Earring,Show Ralis Ashei's Sketch at the graveyard and he gives you his earring; it upgrades the Fishing Rod to catch a Reekfish,yes
 Kakariko Village Graveyard,Poe Soul,Poe Soul - Graveyard,As a wolf at night: in the main area of the graveyard,yes
 Kakariko Village Graveyard,Poe Soul,Poe Soul - Under a Tombstone,As a wolf at night: under one of the tombstones,yes
 Kakariko Village Graveyard,Golden Bug,Golden Ant (Male),In Kakariko Village Graveyard,yes
@@ -183,7 +183,7 @@ City in the Sky,Heart Piece,Heart Piece - Big Baba Room,In the tall round room w
 City in the Sky,Heart Piece,Heart Piece - Peahat Chain,On the third floor chain the Double Clawshots along the V of Peahats to the south to reach the chest,yes
 City in the Sky,Poe Soul,Poe Soul - Peahat Wing,In the west wing of the third floor after you climb up with the Peahats,yes
 City in the Sky,Poe Soul,Poe Soul - Before the Boss Key,In the open-ended room before the Boss Key; cross the white vines as a wolf,yes
-Palace of Twilight,Upgrade,Light Sword,The Master Sword absorbs the Sols' power and becomes the Light Sword,no
+Palace of Twilight,Upgrade,Light-Filled Master Sword,In the Palace of Twilight the Master Sword absorbs the power of the Sols and can cut through the dark fog,yes
 Palace of Twilight,Heart Container,Heart Container - Zant,Defeat Zant,yes
 Palace of Twilight,Heart Piece,Heart Piece - Fog Fall Alcove,In the east wing clear the black fog with a Sol and Clawshot up to the chest in the alcove behind it,no
 Palace of Twilight,Heart Piece,Heart Piece - Light Platforms,In the first room of the west wing shine a Sol on the dark orb to raise the platforms and ride up to the alcove with the chest,yes
