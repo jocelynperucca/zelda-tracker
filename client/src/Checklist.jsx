@@ -81,8 +81,9 @@ function Checklist({ gameId, onBack, onAuthError }) {
     .map((loc) => ({ ...loc, shown: loc.items.filter((item) => shows(item, loc)) }))
     .filter((loc) => loc.shown.length > 0)
   const shownCount = visibleLocations.reduce((n, loc) => n + loc.shown.length, 0)
-  // Searching or picking a type opens the matching locations; "Hide collected" leaves them as they are.
-  const filtering = typeFilter !== 'All' || q !== ''
+  // Searching opens the matching locations so the results are visible.
+  // The Type filter and "Hide collected" leave the dropdowns as they are.
+  const filtering = q !== ''
 
   return (
     <section>
@@ -146,7 +147,7 @@ function Checklist({ gameId, onBack, onAuthError }) {
             const done = inType.filter((i) => i.collected).length
             const complete = done === inType.length
             return (
-              // <details> is a built-in collapsible "dropdown" section; open it while filtering by type
+              // <details> is a built-in collapsible "dropdown" section; open it while searching
               <details key={loc.locationNo} open={filtering || undefined} className={complete ? 'panel location complete' : 'panel location'}>
                 <summary>
                   <span className="chevron" aria-hidden="true">›</span>
