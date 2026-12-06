@@ -26,6 +26,9 @@ function GameList({ onSelect, onAuthError }) {
               <span className="console-tag">{game.console} · {game.release_year}</span>
               <span className="game-title">{game.title}</span>
               <span className="muted small">{game.collected} of {game.total} items collected</span>
+              {game.saves > 1 && (
+                <span className="save-note">Save: {game.playthrough_name} · {game.saves} saves</span>
+              )}
             </span>
             <ProgressRing value={game.collected} total={game.total} size={72} />
           </button>

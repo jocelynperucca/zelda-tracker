@@ -10,7 +10,8 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 ## Features
 
 - **Accounts:** register and log in. Each user's progress is separate.
-- **Game list:** shows a progress ring for each game.
+- **Saves:** keep several playthroughs of the same game (e.g. "Main" and "Randomizer"), each with its own checklist. You can create, rename, switch and delete them.
+- **Game list:** shows a progress ring for each game, based on your most recently played save.
 - **Checklist:** items are grouped by location in playthrough order. Each item has a hint for where to find it.
 - **Progress panel:** shows a counter for each item type (e.g. Heart Piece 12 / 45) plus an overall count.
 - **Search, Type filter and Hide collected:** find an item by name, hint or place, or show only one type.
@@ -47,7 +48,9 @@ Open **http://localhost:5173**, create an account, and pick a game.
 
 Next time you only need `npm run db` (if Docker isn't already running the database) and `npm run dev`.
 
-> **Warning:** `db:schema` drops and recreates every table, and `db:seed` clears all saved progress (`user_items`). Only run them again when you want a fresh start or after changing the game data.
+**Updating an existing copy:** after `git pull`, run `npm run db:migrate` (applies any new schema changes and keeps your data), then `npm run db:seed` if the game CSVs changed.
+
+> **Warning:** `db:schema` drops and recreates every table, which deletes all accounts and saves. Only run it on a fresh setup. `db:seed` is safe to re-run: it reloads the game data and keeps everyone's progress by matching items by name.
 
 ### Trying it on your phone
 
@@ -63,28 +66,33 @@ The phone only talks to the React dev server. Vite passes `/api` requests on to 
 |---------|--------------|
 | `npm run install:all` | Install packages for the root, `server/` and `client/` |
 | `npm run db` | Start the PostgreSQL container (`docker compose up -d`) |
-| `npm run db:schema` | Run `db/schema.sql` (drops and recreates the tables) |
-| `npm run db:seed` | Build `db/seed.sql` from the CSVs and load it |
+| `npm run db:schema` | Run `db/schema.sql` (drops and recreates the tables; fresh setup only) |
+| `npm run db:migrate` | Apply new files in `db/migrations/` to an existing database, keeping its data |
+| `npm run db:seed` | Build `db/seed.sql` from the CSVs and load it (keeps progress) |
 | `npm run dev` | Start the API and the React app together |
 | `npm run dev:phone` | Same as `dev`, but the React app is also reachable from other devices on your network |
 
 ## API
 
-All routes except register and login need an `Authorization: Bearer <token>` header.
+All routes except register and login need an `Authorization: Bearer <token>` header. Routes that take a save id only work on your own saves; anyone else's returns 404.
 
 | Method | Route | Purpose |
 |--------|-------|---------|
 | POST | `/api/auth/register` | Create an account, returns a token |
 | POST | `/api/auth/login` | Log in with username or email, returns a token |
 | GET | `/api/auth/me` | The logged-in user |
-| GET | `/api/games` | Every game with your `collected / total` |
-| GET | `/api/games/:gameId/items` | The checklist: locations in playthrough order, each item with `collected` true or false |
-| POST | `/api/games/:gameId/items/:itemNo/collect` | Mark an item collected |
-| DELETE | `/api/games/:gameId/items/:itemNo/collect` | Unmark it |
+| GET | `/api/games` | Every game with `collected / total` for your most recent save, and how many saves you have |
+| GET | `/api/games/:gameId/playthroughs` | Your saves for a game, each with its collected count (makes "Main" the first time) |
+| POST | `/api/games/:gameId/playthroughs` | Start a new save: `{ "name": "Randomizer" }` |
+| GET | `/api/games/:gameId/items?playthrough=ID` | The checklist for one save: locations in playthrough order, each item with `collected` true or false |
+| PATCH | `/api/playthroughs/:id` | Rename a save: `{ "name": "..." }` |
+| DELETE | `/api/playthroughs/:id` | Delete a save and its checklist |
+| POST | `/api/playthroughs/:id/items/:itemNo/collect` | Mark an item collected in that save (safe to repeat) |
+| DELETE | `/api/playthroughs/:id/items/:itemNo/collect` | Unmark it |
 
 ## Database
 
-Six tables: `users`, `games`, `locations`, `item_types`, `items` and `user_items`. Items and locations are numbered per game with composite keys like `(game_id, item_no)`. A row in `user_items` means "this user collected this item". See [docs/ERD.md](docs/ERD.md) for the full design.
+Seven tables: `users`, `games`, `locations`, `item_types`, `items`, `playthroughs` and `user_items`. Items and locations are numbered per game with composite keys like `(game_id, item_no)`. A row in `user_items` means "this item is collected in this save". Composite foreign keys keep a save's items in the same game as the save. See [docs/ERD.md](docs/ERD.md) for the diagram and design decisions, including the two changes made after peer review.
 
 ## Game data
 
@@ -101,9 +109,9 @@ Sources: [Zeldapedia](https://zelda.fandom.com/) (through its API), [Zelda Centr
 ## Project structure
 
 ```
-client/    React app (Vite): login, game list, checklist, Show next item
-server/    Express API: src/index.js, src/auth.js, src/games.js, src/db.js
-db/        schema.sql, game CSVs in data/, generate-seed.js, seed.sql (generated)
+client/    React app (Vite): login, game list, checklist, saves, Show next item
+server/    Express API: src/index.js, src/auth.js, src/games.js, src/playthroughs.js, src/db.js
+db/        schema.sql, migrations/, migrate.js, game CSVs in data/, generate-seed.js, seed.sql (generated)
 scraper/   Zeldapedia API scripts from the first data attempt
 docs/      ERD, wireframe, screenshots
 ```

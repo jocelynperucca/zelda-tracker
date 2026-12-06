@@ -1,7 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
 import ProgressRing from './ProgressRing'
 import NextItem from './NextItem'
+import SaveBar from './SaveBar'
+
+// Remember which save was last open for each game (per device; falls back to the most recent save)
+const saveKey = (gameId) => `zeldaTrackerSave:${gameId}`
+const readSave = (gameId) => { try { return Number(localStorage.getItem(saveKey(gameId))) || null } catch { return null } }
+const writeSave = (gameId, id) => { try { localStorage.setItem(saveKey(gameId), String(id)) } catch { /* storage blocked */ } }
 
 // Order of the counters in the Progress panel
 const TYPE_ORDER = [
@@ -14,20 +20,46 @@ const typeRank = (type) => (TYPE_ORDER.includes(type) ? TYPE_ORDER.indexOf(type)
 const typeClass = (type) => 'type-' + type.toLowerCase().replace(/[^a-z]+/g, '-')
 
 function Checklist({ gameId, onBack, onAuthError }) {
-  const [data, setData] = useState(null) // { game, locations: [{ locationNo, name, items: [...] }] }
+  const [data, setData] = useState(null) // { game, playthrough, locations: [{ locationNo, name, items: [...] }] }
+  const [playthroughs, setPlaythroughs] = useState(null) // my saves for this game: [{ id, name, collected }]
+  const [playthroughId, setPlaythroughId] = useState(null) // the save being shown
   const [error, setError] = useState(null)
   const [mode, setMode] = useState('list') // 'list' = full checklist, 'next' = one item at a time
   const [typeFilter, setTypeFilter] = useState('All') // show only one item type in the list
   const [hideCollected, setHideCollected] = useState(false)
   const [query, setQuery] = useState('') // search by item name, hint or location
 
-  useEffect(() => {
-    api(`/games/${gameId}/items`)
-      .then(setData)
-      .catch((err) => (err.status === 401 ? onAuthError() : setError(err.message)))
-  }, [gameId, onAuthError])
+  const handleError = useCallback(
+    (err) => (err.status === 401 ? onAuthError() : setError(err.message)),
+    [onAuthError]
+  )
 
-  // Flip one item's collected flag in our local copy of the data.
+  // Step 1: load my saves for this game (the server makes "Main" the first time)
+  const loadPlaythroughs = useCallback(
+    (preferId) =>
+      api(`/games/${gameId}/playthroughs`).then((list) => {
+        setPlaythroughs(list)
+        const wanted = preferId ?? readSave(gameId)
+        setPlaythroughId(list.some((p) => p.id === wanted) ? wanted : list[0].id)
+      }),
+    [gameId]
+  )
+  useEffect(() => {
+    loadPlaythroughs().catch(handleError)
+  }, [loadPlaythroughs, handleError])
+
+  // Step 2: load the checklist for the chosen save
+  useEffect(() => {
+    if (!playthroughId) return
+    let current = true // ignore a slow response if the user already switched saves
+    writeSave(gameId, playthroughId)
+    api(`/games/${gameId}/items?playthrough=${playthroughId}`)
+      .then((result) => current && setData(result))
+      .catch(handleError)
+    return () => { current = false }
+  }, [gameId, playthroughId, handleError])
+
+  // Flip one item's collected flag in our local copy, and keep the save's count in step.
   function setCollected(itemNo, collected) {
     setData((prev) => ({
       ...prev,
@@ -36,6 +68,9 @@ function Checklist({ gameId, onBack, onAuthError }) {
         items: loc.items.map((item) => (item.itemNo === itemNo ? { ...item, collected } : item)),
       })),
     }))
+    setPlaythroughs((prev) =>
+      prev.map((p) => (p.id === playthroughId ? { ...p, collected: p.collected + (collected ? 1 : -1) } : p))
+    )
   }
 
   async function toggle(item) {
@@ -43,7 +78,7 @@ function Checklist({ gameId, onBack, onAuthError }) {
     setCollected(item.itemNo, next) // update the screen right away ("optimistic update")
     setError(null)
     try {
-      await api(`/games/${gameId}/items/${item.itemNo}/collect`, { method: next ? 'POST' : 'DELETE' })
+      await api(`/playthroughs/${playthroughId}/items/${item.itemNo}/collect`, { method: next ? 'POST' : 'DELETE' })
     } catch (err) {
       setCollected(item.itemNo, !next) // saving failed → put the checkbox back
       if (err.status === 401) onAuthError()
@@ -51,7 +86,27 @@ function Checklist({ gameId, onBack, onAuthError }) {
     }
   }
 
-  if (!data) {
+  // Save management (SaveBar shows any error these throw)
+  function switchSave(id) {
+    setData(null)
+    setPlaythroughId(id)
+  }
+  async function createSave(name) {
+    const created = await api(`/games/${gameId}/playthroughs`, { method: 'POST', body: { name } })
+    setPlaythroughs((prev) => [created, ...prev])
+    switchSave(created.id)
+  }
+  async function renameSave(id, name) {
+    const renamed = await api(`/playthroughs/${id}`, { method: 'PATCH', body: { name } })
+    setPlaythroughs((prev) => prev.map((p) => (p.id === id ? { ...p, name: renamed.name } : p)))
+  }
+  async function deleteSave(id) {
+    await api(`/playthroughs/${id}`, { method: 'DELETE' })
+    setData(null)
+    await loadPlaythroughs(null) // reload: shows the next most recent save, or a fresh "Main"
+  }
+
+  if (!data || !playthroughs) {
     return (
       <section>
         <button className="link back" onClick={onBack}>← All games</button>
@@ -95,6 +150,15 @@ function Checklist({ gameId, onBack, onAuthError }) {
         </div>
         <ProgressRing value={collectedTotal} total={allItems.length} size={80} stroke={7} />
       </div>
+      <SaveBar
+        playthroughs={playthroughs}
+        currentId={playthroughId}
+        total={allItems.length}
+        onSwitch={switchSave}
+        onCreate={createSave}
+        onRename={renameSave}
+        onDelete={(id) => deleteSave(id).catch((err) => { handleError(err); throw err })}
+      />
       <div className="mode-toggle" role="group" aria-label="View">
         <button className={mode === 'list' ? 'active' : ''} aria-pressed={mode === 'list'} onClick={() => setMode('list')}>
           Full list
@@ -107,7 +171,8 @@ function Checklist({ gameId, onBack, onAuthError }) {
 
       <div className="checklist-layout">
         {mode === 'next' ? (
-          <NextItem locations={data.locations} onToggle={toggle} />
+          // key: switching saves starts "Show next item" fresh (clears skips and Undo)
+          <NextItem key={playthroughId} locations={data.locations} onToggle={toggle} />
         ) : (
         <div className="locations">
           <div className="filters">

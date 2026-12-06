@@ -310,6 +310,37 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 .mode-toggle button:hover { color: var(--text); }
 .mode-toggle button.active { background: var(--gold); color: #1b1405; }
 
+/* ---------- saves (playthroughs) ---------- */
+.save-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: -6px 0 16px;
+}
+.save-pick { display: inline-flex; align-items: center; gap: 10px; }
+.save-pick .eyebrow { margin: 0; }
+.save-pick select,
+.save-form input {
+  padding: 7px 10px;
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  max-width: 100%;
+}
+.save-form input { font-weight: 400; width: 200px; }
+.save-pick select:focus-visible,
+.save-form input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.save-actions { display: inline-flex; flex-wrap: wrap; gap: 2px; font-size: 0.9rem; }
+.save-form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+button.small-btn { padding: 7px 14px; }
+button.link.danger { color: var(--error); }
+.save-bar .error { flex-basis: 100%; margin: 0; }
+.save-note { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--gold); }
+
 /* ---------- list filters ---------- */
 .filters {
   display: flex;
