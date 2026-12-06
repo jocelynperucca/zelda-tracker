@@ -301,6 +301,30 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 .mode-toggle button:hover { color: var(--text); }
 .mode-toggle button.active { background: var(--gold); color: #1b1405; }
 
+/* ---------- list filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.filters select {
+  margin-left: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.filters select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.filters .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.filters .check input { accent-color: var(--gold); width: 16px; height: 16px; }
+
 /* ---------- next item ---------- */
 button.secondary {
   background: none;

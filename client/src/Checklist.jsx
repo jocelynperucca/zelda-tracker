@@ -17,6 +17,8 @@ function Checklist({ gameId, onBack, onAuthError }) {
   const [data, setData] = useState(null) // { game, locations: [{ locationNo, name, items: [...] }] }
   const [error, setError] = useState(null)
   const [mode, setMode] = useState('list') // 'list' = full checklist, 'next' = one item at a time
+  const [typeFilter, setTypeFilter] = useState('All') // show only one item type in the list
+  const [hideCollected, setHideCollected] = useState(false)
 
   useEffect(() => {
     api(`/games/${gameId}/items`)
@@ -66,6 +68,14 @@ function Checklist({ gameId, onBack, onAuthError }) {
     if (item.collected) counts[item.type].collected += 1
   }
   const collectedTotal = allItems.filter((i) => i.collected).length
+  const types = Object.keys(counts).sort((a, b) => typeRank(a) - typeRank(b))
+
+  // The list only shows items that pass the filters; locations with nothing left are hidden.
+  const shows = (item) => (typeFilter === 'All' || item.type === typeFilter) && !(hideCollected && item.collected)
+  const visibleLocations = data.locations
+    .map((loc) => ({ ...loc, shown: loc.items.filter(shows) }))
+    .filter((loc) => loc.shown.length > 0)
+  const filtering = typeFilter !== 'All' || hideCollected
 
   return (
     <section>
@@ -92,22 +102,42 @@ function Checklist({ gameId, onBack, onAuthError }) {
           <NextItem locations={data.locations} onToggle={toggle} />
         ) : (
         <div className="locations">
-          {data.locations.map((loc) => {
-            const done = loc.items.filter((i) => i.collected).length
-            const complete = done === loc.items.length
+          <div className="filters">
+            <label>
+              Type{' '}
+              <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+                <option value="All">All types</option>
+                {types.map((t) => (
+                  <option key={t} value={t}>{t} ({counts[t].collected}/{counts[t].total})</option>
+                ))}
+              </select>
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={hideCollected} onChange={(e) => setHideCollected(e.target.checked)} />
+              Hide collected
+            </label>
+          </div>
+          {visibleLocations.length === 0 && (
+            <p className="muted">{hideCollected ? 'Everything here is collected!' : 'No items match.'}</p>
+          )}
+          {visibleLocations.map((loc) => {
+            // Counts follow the Type filter (but not "Hide collected", so you still see 3 / 5).
+            const inType = loc.items.filter((i) => typeFilter === 'All' || i.type === typeFilter)
+            const done = inType.filter((i) => i.collected).length
+            const complete = done === inType.length
             return (
-              // <details> is a built-in collapsible "dropdown" section
-              <details key={loc.locationNo} className={complete ? 'panel location complete' : 'panel location'}>
+              // <details> is a built-in collapsible "dropdown" section; open it while filtering
+              <details key={loc.locationNo} open={filtering || undefined} className={complete ? 'panel location complete' : 'panel location'}>
                 <summary>
                   <span className="chevron" aria-hidden="true">›</span>
                   <span className="location-name">{loc.name}</span>
                   <span className="mini-bar" aria-hidden="true">
-                    <span style={{ width: `${(done / loc.items.length) * 100}%` }} />
+                    <span style={{ width: `${(done / inType.length) * 100}%` }} />
                   </span>
-                  <span className="count">{done} / {loc.items.length}</span>
+                  <span className="count">{done} / {inType.length}</span>
                 </summary>
                 <ul>
-                  {loc.items.map((item) => (
+                  {loc.shown.map((item) => (
                     <li key={item.itemNo}>
                       <label className={item.collected ? 'item collected' : 'item'}>
                         <input type="checkbox" checked={item.collected} onChange={() => toggle(item)} />
