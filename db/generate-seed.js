@@ -20,7 +20,7 @@ const GAMES = [
 const ITEM_TYPES = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
-  'Hidden Skill', 'Poe Soul', 'Golden Bug',
+  'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
 ];
 
 const sql = (v) => (v === null || v === '' ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);

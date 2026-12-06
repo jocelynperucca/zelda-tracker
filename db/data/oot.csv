@@ -4,28 +4,49 @@ Kokiri Forest,Equipment,Deku Shield,Buy it at the Kokiri Shop for 40 rupees,yes
 Kokiri Forest,Inventory Item,Deku Stick,Dropped by Deku Babas or bought in shops,yes
 Kokiri Forest,Inventory Item,Deku Nut,Found in grass and bushes or bought from shops and Deku Scrubs,yes
 Kokiri Forest,Inventory Item,Fairy Ocarina,Saria gives it to you on the bridge as you leave the forest,yes
+Kokiri Forest,Gold Skulltula,Gold Skulltula - Know-It-All House,Child at night: on the back wall of the Know-It-All Brothers' house,yes
+Kokiri Forest,Gold Skulltula,Gold Skulltula - Shop Soft Soil,Child: drop bugs on the soft soil next to the Kokiri Shop,yes
+Kokiri Forest,Gold Skulltula,Gold Skulltula - House of Twins,Adult at night: on the back wall of the Twins' house; Hookshot it,yes
 Inside the Deku Tree,Inventory Item,Fairy Slingshot,Found inside the Deku Tree,yes
 Inside the Deku Tree,Heart Container,Heart Container - Queen Gohma,Defeat Queen Gohma,yes
 Inside the Deku Tree,Quest Item,Kokiri's Emerald,The Great Deku Tree gives it to you after you defeat Queen Gohma,yes
+Inside the Deku Tree,Gold Skulltula,Gold Skulltula - Compass Room Alcove,Child: on the top floor step on the switch in the Compass room and ride the rising platforms to the alcove; shoot it with the Slingshot,yes
+Inside the Deku Tree,Gold Skulltula,Gold Skulltula - Basement Vines,Child: on the vine wall in the flooded basement that climbs back up to the first floor,yes
+Inside the Deku Tree,Gold Skulltula,Gold Skulltula - Basement Bars,Child: on the bars near the switch in the flooded basement,yes
+Inside the Deku Tree,Gold Skulltula,Gold Skulltula - Bombable Wall Room,Child: in the basement burn the cobweb in the Gohma Larva room and bomb the wall behind it; grab it with the Boomerang (come back after Dodongo's Cavern and Jabu-Jabu),yes
 Lost Woods,Heart Piece,Heart Piece - Skull Kid Stump,Play Saria's Song for the Skull Kid on the stump (child),yes
 Lost Woods,Heart Piece,Heart Piece - Ocarina Memory Game,Win the ocarina memory game with the Skull Kid musicians (child),yes
+Lost Woods,Gold Skulltula,Gold Skulltula - Scrub Clearing Soil,Child: drop bugs on the soft soil in the area with two Business Scrubs (left then left from Kokiri Forest),yes
+Lost Woods,Gold Skulltula,Gold Skulltula - Forest Stage Soil,Child: drop bugs on the soft soil in the Forest Stage clearing past the Skull Kid,yes
+Lost Woods,Gold Skulltula,Gold Skulltula - Bean Plant,Adult at night: plant a Magic Bean in the Forest Stage soil as a child then ride the plant as an adult,yes
 Sacred Forest Meadow,Song,Saria's Song,Saria teaches it in the meadow once you know Zelda's Lullaby (child),yes
 Sacred Forest Meadow,Song,Minuet of Forest,Sheik teaches it when you return to the meadow after getting the Hookshot (adult),yes
+Sacred Forest Meadow,Gold Skulltula,Gold Skulltula - Wall above the Maze,Adult at night: on the high wall above the maze; stand on top of a maze wall and Hookshot it,yes
 Hyrule Field,Heart Piece,Heart Piece - Deku Scrub Grotto,Bomb the fenced spot near the Lake Hylia entrance and buy it from the scrub inside,yes
 Hyrule Field,Heart Piece,Heart Piece - Underwater Grotto,Bomb the lone tree west of the Market and dive in the grotto (Golden Scale or Iron Boots),yes
 Hyrule Field,Inventory Item,Ocarina of Time,Zelda throws it into the moat as she flees the castle,yes
 Hyrule Field,Song,Song of Time,Learned after getting the Ocarina of Time at the castle drawbridge (after all 3 Spiritual Stones),yes
+Hyrule Field,Gold Skulltula,Gold Skulltula - Gerudo Valley Grotto,Child or adult: bomb the ring of rocks near the Gerudo Valley entrance; burn the web inside to reach it,yes
+Hyrule Field,Gold Skulltula,Gold Skulltula - Tree Grotto,Child or adult: bomb the base of a lone tree to open a hole; Zelda Central says on the path to Kakariko and Thonky says east of the Castle Town entrance,no
 Lon Lon Ranch,Heart Piece,Heart Piece - Silo,Behind the crates inside the silo (child),yes
 Lon Lon Ranch,Song,Epona's Song,Talk to Malon until she mentions her mother then take out your ocarina (child),yes
 Lon Lon Ranch,Bottle,Bottle - Talon's Cucco Game,Win Talon's Cucco-finding game (10 rupees a try); the bottle comes filled with milk (child),yes
+Lon Lon Ranch,Gold Skulltula,Gold Skulltula - House Window,Child at night: on the window of Talon's house; use the Slingshot or Boomerang,yes
+Lon Lon Ranch,Gold Skulltula,Gold Skulltula - Entrance Tree,Child: roll into the tree near the ranch entrance,yes
+Lon Lon Ranch,Gold Skulltula,Gold Skulltula - Corral Shed,Child at night: on the back wall of the shed by the corral,yes
+Lon Lon Ranch,Gold Skulltula,Gold Skulltula - Silo Wall,Child at night: on the outer wall near the silo; use the Slingshot or Boomerang,yes
 Hyrule Castle Town Market,Heart Piece,Heart Piece - Bombchu Bowling,One of the Bombchu Bowling Alley prizes,yes
 Hyrule Castle Town Market,Heart Piece,Heart Piece - Treasure Chest Game,Win the Treasure Chest Game (Lens of Truth helps),yes
 Hyrule Castle Town Market,Heart Piece,Heart Piece - Lost Dog,Bring the lost dog back to the woman in the back alley at night (child),yes
 Hyrule Castle Town Market,Bottle,Bottle - Poe Collector,Catch 10 Big Poes in Hyrule Field on Epona and sell them at the Ghost Shop (adult),yes
 Hyrule Castle Town Market,Inventory Item,Bombchu,Bombchu Shop in the back alley or prizes at Bombchu Bowling,yes
 Hyrule Castle Town Market,Upgrade,Bullet Bag (40),Get a perfect score at the Castle Town shooting gallery (child),yes
+Hyrule Castle Town Market,Gold Skulltula,Gold Skulltula - Guard House Crate,Child: break the crates in the Market guard house,yes
 Hyrule Castle,Song,Zelda's Lullaby,Impa teaches it after you meet Princess Zelda in the castle courtyard (child),yes
 Hyrule Castle,Inventory Item,Din's Fire,Great Fairy at Hyrule Castle - bomb the boulder at the dead end past the gate guard (child),yes
+Hyrule Castle,Gold Skulltula,Gold Skulltula - Castle Path Tree,Child: roll into the first tree on the path to Hyrule Castle,yes
+Hyrule Castle,Gold Skulltula,Gold Skulltula - Storms Grotto,Child: play the Song of Storms by the tree near the moat to open a hole and drop in,yes
+Hyrule Castle,Gold Skulltula,Gold Skulltula - Ganon's Castle Arch,Adult: behind the stone arch by the edge of the lava pit outside Ganon's Castle; Hookshot it,yes
 Kakariko Village,Heart Piece,Heart Piece - Windmill,Reach the platform inside the windmill by coming up through Dampe's grave tunnel (adult),yes
 Kakariko Village,Heart Piece,Heart Piece - Impa's House Cow,Drop onto the ledge beside Impa's house and crawl in - the piece is next to the caged cow (child),yes
 Kakariko Village,Heart Piece,Heart Piece - Rooftop Man,Hookshot onto the rooftop and talk to the man there (adult),yes
@@ -34,6 +55,12 @@ Kakariko Village,Bottle,Bottle - Cucco Lady,Round up all seven of the Cucco Lady
 Kakariko Village,Song,Song of Storms,Take out your ocarina in front of the man in the windmill (adult),yes
 Kakariko Village,Song,Nocturne of Shadow,Sheik teaches it in Kakariko after you finish the Fire and Water Temples (adult),yes
 Kakariko Village,Upgrade,Big Quiver (40),Win the Kakariko shooting gallery (adult),yes
+Kakariko Village,Gold Skulltula,Gold Skulltula - Village Tree,Child: roll into the tree in the middle of the village,yes
+Kakariko Village,Gold Skulltula,Gold Skulltula - Construction Site,Child at night: on the pile of bricks at the building under construction,yes
+Kakariko Village,Gold Skulltula,Gold Skulltula - House by the Trail,Child at night: on the back wall of the house nearest the Death Mountain Trail gate,yes
+Kakariko Village,Gold Skulltula,Gold Skulltula - Lookout Ladder,Child at night: on the ladder of the lookout tower; use the Slingshot,yes
+Kakariko Village,Gold Skulltula,Gold Skulltula - House of Skulltula,Child at night: on the outside wall below the window of the House of Skulltula,yes
+Kakariko Village,Gold Skulltula,Gold Skulltula - Impa's Roof,Adult at night: on the roof of Impa's house next to the Cucco pen,yes
 Kakariko Graveyard,Heart Piece,Heart Piece - Dampe's Gravedigging,Pay Dampe for his gravedigging tour at night and dig where he stops (child),yes
 Kakariko Graveyard,Heart Piece,Heart Piece - Dampe's Race,Race Dampe again and finish in under a minute - the Longshot helps (adult),yes
 Kakariko Graveyard,Heart Piece,Heart Piece - Bean Ledge,Ride the bean platform (planted as a child) to the ledge and roll into the crate (adult),yes
@@ -41,36 +68,66 @@ Kakariko Graveyard,Heart Piece,Heart Piece - ReDead Grave,Play the Sun's Song in
 Kakariko Graveyard,Inventory Item,Hookshot,Pull back Dampe's gravestone and win his race through the tomb (adult),yes
 Kakariko Graveyard,Song,Sun's Song,Play Zelda's Lullaby on the big grave at the back to open the Royal Family's Tomb (child),yes
 Kakariko Graveyard,Equipment,Hylian Shield,Pull back a grave at night (child) or buy it at the Castle Town Bazaar for 80 rupees,yes
+Kakariko Graveyard,Gold Skulltula,Gold Skulltula - Graveyard Wall,Child at night: high on the graveyard wall to the right of the second row of graves; use the Boomerang,yes
+Kakariko Graveyard,Gold Skulltula,Gold Skulltula - Graveyard Soft Soil,Child: drop bugs on the soft soil in the graveyard,yes
 Death Mountain Trail,Heart Piece,Heart Piece - Above Dodongo's Cavern,On the ledge above the Dodongo's Cavern entrance,yes
 Death Mountain Trail,Upgrade,Magic Meter,Great Fairy at the summit - bomb the cracked wall near the owl (also powers up the Spin Attack),yes
 Death Mountain Trail,Equipment,Biggoron's Sword,Finish the adult trading quest and Biggoron forges it,yes
+Death Mountain Trail,Gold Skulltula,Gold Skulltula - Trail Bombable Wall,Child or adult at night: bomb the wall just past the start of the trail,yes
+Death Mountain Trail,Gold Skulltula,Gold Skulltula - Dodongo's Cavern Soil,Child: drop bugs on the soft soil by the entrance to Dodongo's Cavern,yes
+Death Mountain Trail,Gold Skulltula,Gold Skulltula - Rock above the Cavern,Adult at night: smash the red rock on the ledge above Dodongo's Cavern with the Megaton Hammer,yes
+Death Mountain Trail,Gold Skulltula,Gold Skulltula - Eruption Rocks,Adult at night: smash a red rock in the area higher up where the rocks fall with the Megaton Hammer,yes
 Goron City,Heart Piece,Heart Piece - Spinning Pot,Light the torches to start the big pot spinning then throw a bomb inside (child),yes
 Goron City,Upgrade,Goron's Bracelet,Play Saria's Song for Darunia in his room (child),yes
 Goron City,Upgrade,Big Bomb Bag (30),Stop the rolling Goron with a bomb (child),yes
 Goron City,Equipment,Goron Tunic,Stop Link the Goron with a bomb or arrow as he rolls around (adult) or buy it for 200 rupees,yes
+Goron City,Gold Skulltula,Gold Skulltula - Boulder Room Crate,Child: bomb the boulders in the top floor room and break the crate in the far corner,yes
+Goron City,Gold Skulltula,Gold Skulltula - Hanging Platform,Adult: on the back of the hanging platform on the top floor; walk along the ropes to reach it,yes
 Dodongo's Cavern,Inventory Item,Bombs,Bomb Bag in a chest in Dodongo's Cavern,yes
 Dodongo's Cavern,Heart Container,Heart Container - King Dodongo,Defeat King Dodongo,yes
 Dodongo's Cavern,Quest Item,Goron's Ruby,Darunia gives it to you after King Dodongo,yes
+Dodongo's Cavern,Gold Skulltula,Gold Skulltula - Baby Dodongo Wall,Child: bomb the fake wall in the Baby Dodongo passage before the big cavern room,yes
+Dodongo's Cavern,Gold Skulltula,Gold Skulltula - Staircase Vines,Child: on the vines at the top of the staircase room after you blow up the Bomb Flowers to lower the stairs,yes
+Dodongo's Cavern,Gold Skulltula,Gold Skulltula - Above the Stairs,Child with the Boomerang or adult with the Longshot: in the alcove above the lowered stairs in the staircase room,yes
+Dodongo's Cavern,Gold Skulltula,Gold Skulltula - Block Room Bombable Wall,Child: push the block and bomb the cracked wall in the room near the boss to find a small room with the Skulltula,yes
+Dodongo's Cavern,Gold Skulltula,Gold Skulltula - Scarecrow Ledge,Adult: in the Baby Dodongo and Blade Trap passage play Scarecrow's Song and Hookshot to Pierre to reach a high ledge,yes
 Zora's River,Heart Piece,Heart Piece - River Pillar,Carry a Cucco up the slope and glide over to the pillar (child),yes
-Zora's River,Heart Piece,Heart Piece - Waterfall Ledge,Glide over with a Cucco to the ledge by the upstream waterfall (child),yes
+Zora's River,Heart Piece,Heart Piece - Zora's River Waterfall Ledge,Glide over with a Cucco to the ledge by the upstream waterfall (child),yes
 Zora's River,Heart Piece,Heart Piece - Frogs (Song of Storms),Play the Song of Storms for the frogs,yes
 Zora's River,Heart Piece,Heart Piece - Frog Song Game,After playing every song for the frogs win their bug-catching rhythm game,yes
 Zora's River,Inventory Item,Magic Bean,Buy from the bean seller by the bridge - each one costs 10 more rupees (child),yes
+Zora's River,Gold Skulltula,Gold Skulltula - River Tree,Child: roll into the tree at the start of Zora's River,yes
+Zora's River,Gold Skulltula,Gold Skulltula - Waterfall Ladder,Child at night: on the ladder at the base of the waterfall,yes
+Zora's River,Gold Skulltula,Gold Skulltula - Canyon Wall,Adult at night: high on the wall by the narrow part of the river between two tall walls; climb the ledge and ladder and use the Hookshot,yes
+Zora's River,Gold Skulltula,Gold Skulltula - Facing the Waterfall,Adult at night: stand with your back to the waterfall to Zora's Domain and look at the wall ahead; Zelda Central says to reach it with the bean plant,no
 Zora's Domain,Heart Piece,Heart Piece - Torch Puzzle,Light all the torches around the domain with a Deku Stick to open the chest (child),yes
 Zora's Domain,Upgrade,Silver Scale,Win the diving game at the top of the waterfall near King Zora (child),yes
 Zora's Domain,Equipment,Zora Tunic,Thaw King Zora with Blue Fire from the Ice Cavern (adult) or buy it for 300 rupees,yes
+Zora's Domain,Gold Skulltula,Gold Skulltula - Frozen Waterfall,Adult at night: to the left of the top of the frozen waterfall; Hookshot it,yes
 Zora's Fountain,Heart Piece,Heart Piece - Iceberg,On an iceberg in the frozen fountain (adult),yes
 Zora's Fountain,Heart Piece,Heart Piece - Fountain Floor,At the bottom of the fountain using Iron Boots (adult),yes
 Zora's Fountain,Inventory Item,Farore's Wind,Great Fairy at the back of the fountain - bomb the cracked wall,yes
+Zora's Fountain,Gold Skulltula,Gold Skulltula - Fountain Tree,Child: roll into the lone tree by the bombable wall,yes
+Zora's Fountain,Gold Skulltula,Gold Skulltula - Log Wall,Child at night: on the wall at the end of the big log; Zelda Central says the north wall and Thonky the southeast area,no
+Zora's Fountain,Gold Skulltula,Gold Skulltula - Silver Gauntlets Grotto,Adult at night: lift the grey rock by the Great Fairy Fountain with the Silver Gauntlets; hammer the rock under it and drop in,yes
 Inside Jabu-Jabu's Belly,Inventory Item,Boomerang,Found inside Jabu-Jabu's Belly,yes
 Inside Jabu-Jabu's Belly,Heart Container,Heart Container - Barinade,Defeat Barinade,yes
 Inside Jabu-Jabu's Belly,Quest Item,Zora's Sapphire,Princess Ruto gives it to you after Barinade,yes
+Inside Jabu-Jabu's Belly,Gold Skulltula,Gold Skulltula - Rising Water Vines,Child: on the vines in the room where you raise the water with the floor switch,yes
+Inside Jabu-Jabu's Belly,Gold Skulltula,Gold Skulltula - Pit Room 1,Child: drop through the hole the tentacles were blocking; it is on the wall of the pit room below,yes
+Inside Jabu-Jabu's Belly,Gold Skulltula,Gold Skulltula - Pit Room 2,Child: the second Skulltula in the same pit room a little farther along the wall,yes
+Inside Jabu-Jabu's Belly,Gold Skulltula,Gold Skulltula - Vines by the Web,Child: on the vines leading up to the spiderweb wall near Barinade's room; use the Boomerang,yes
 Lake Hylia,Heart Piece,Heart Piece - Lab Roof,Get onto the lab roof with a bean platform or Scarecrow's Song (adult),yes
 Lake Hylia,Heart Piece,Heart Piece - Lab Diving,Dive to the bottom of the lab's tank (needs the Golden Scale),yes
 Lake Hylia,Heart Piece,Heart Piece - Fishing Pond,Catch a big fish at the fishing pond (child),yes
 Lake Hylia,Bottle,Bottle - Ruto's Letter,At the bottom of the lake near the Zora's Domain warp - needs the Silver Scale; show the letter to King Zora (child),yes
 Lake Hylia,Upgrade,Golden Scale,Catch a fish of 13 pounds or more at the fishing pond (adult),yes
 Lake Hylia,Inventory Item,Fire Arrows,After the Water Temple shoot an arrow at the rising sun over the lake; a chest appears on an island (adult),yes
+Lake Hylia,Gold Skulltula,Gold Skulltula - Island Pillar,Child at night: on a pillar on the small island near the middle of the lake,yes
+Lake Hylia,Gold Skulltula,Gold Skulltula - Lab Back Wall,Child at night: on the back wall of the Lakeside Laboratory; use the Boomerang,yes
+Lake Hylia,Gold Skulltula,Gold Skulltula - Lab Soft Soil,Child: drop bugs on the soft soil in front of the Lakeside Laboratory,yes
+Lake Hylia,Gold Skulltula,Gold Skulltula - Lab Pool Crate,Adult: sink to the bottom of the laboratory pool with the Iron Boots and roll into the crate,yes
+Lake Hylia,Gold Skulltula,Gold Skulltula - Water Temple Tree,Adult at night: on top of the dead tree on the Water Temple island; use the Longshot,yes
 Temple of Time,Equipment,Master Sword,Behind the Door of Time - needs all 3 Spiritual Stones and the Ocarina of Time,yes
 Temple of Time,Song,Prelude of Light,Sheik teaches it when you return to the Temple of Time after the Forest Temple (adult),yes
 Temple of Time,Quest Item,Light Medallion,Rauru gives it to you when you first wake up in the Chamber of Sages,yes
@@ -78,36 +135,79 @@ Temple of Time,Inventory Item,Light Arrows,Zelda gives them to you in the Temple
 Forest Temple,Inventory Item,Fairy Bow,Found in the Forest Temple,yes
 Forest Temple,Heart Container,Heart Container - Phantom Ganon,Defeat Phantom Ganon,yes
 Forest Temple,Quest Item,Forest Medallion,Saria gives it to you after Phantom Ganon,yes
+Forest Temple,Gold Skulltula,Gold Skulltula - First Room Vines,Adult: high on the vines in the first room with the two Wolfos; Hookshot it,yes
+Forest Temple,Gold Skulltula,Gold Skulltula - Central Room Wall,Adult: on the wall by the stairs in the big central room,yes
+Forest Temple,Gold Skulltula,Gold Skulltula - East Courtyard Chest,Adult: in the east courtyard Hookshot the small chest on the ledge to reach the Skulltula,yes
+Forest Temple,Gold Skulltula,Gold Skulltula - West Courtyard Walkway,Adult: at the end of the stone walkway above the west courtyard,yes
+Forest Temple,Gold Skulltula,Gold Skulltula - Twisting Corridor,Adult: in the corridor that you twist; check the alcoves along the walls,yes
 Death Mountain Crater,Heart Piece,Heart Piece - Crater Wall,Enter from the top of the crater and climb down to the alcove,yes
 Death Mountain Crater,Heart Piece,Heart Piece - Volcano Bean,Ride the bean platform (planted near the warp pad as a child) to the top of the volcano (adult),yes
 Death Mountain Crater,Song,Bolero of Fire,Sheik teaches it when you enter the crater - wear the Goron Tunic (adult),yes
 Death Mountain Crater,Upgrade,Double Magic,Great Fairy on the west side of the crater - smash the boulders with the Megaton Hammer (adult),yes
+Death Mountain Crater,Gold Skulltula,Gold Skulltula - Crater Entrance Crate,Child: break the crate just inside the crater entrance from the top of the trail,yes
+Death Mountain Crater,Gold Skulltula,Gold Skulltula - Bolero Warp Soil,Child: warp in with the Bolero of Fire and drop bugs on the soft soil next to the warp pad,yes
 Fire Temple,Inventory Item,Megaton Hammer,Found in the Fire Temple,yes
 Fire Temple,Heart Container,Heart Container - Volvagia,Defeat Volvagia,yes
 Fire Temple,Quest Item,Fire Medallion,Darunia gives it to you after Volvagia,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Time Block Room,Adult: from the first lava room go through to the rooms past the totem; play the Song of Time to move the blue block,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Boulder Maze Wall,Adult: bomb the cracked wall in the boulder maze room,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Fire Temple Like Like Room,Adult: in the room with the Like Like and the flying floor tiles,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Scarecrow Room,Adult: in the boulder maze room play Scarecrow's Song and Hookshot to Pierre to reach a hidden room,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Upper Room,Adult: past the Scarecrow room; Zelda Central puts it in the Megaton Hammer room and Thonky in the round room with 200 rupees,no
 Ice Cavern,Heart Piece,Heart Piece - Ice Cavern,Frozen in red ice (use Blue Fire),yes
 Ice Cavern,Song,Serenade of Water,Sheik teaches it after you finish the Ice Cavern (adult),yes
 Ice Cavern,Equipment,Iron Boots,End of the Ice Cavern before Sheik teaches the Serenade of Water,yes
+Ice Cavern,Gold Skulltula,Gold Skulltula - Silver Rupee Room,Adult: high on the wall above one of the Silver Rupees in the spinning blade room,yes
+Ice Cavern,Gold Skulltula,Gold Skulltula - Compass Room,Adult: melt the red ice with Blue Fire and go to the round room with the Compass and a Heart Piece,yes
+Ice Cavern,Gold Skulltula,Gold Skulltula - Block Puzzle Room,Adult: in the room where you push the big block of ice,yes
 Water Temple,Inventory Item,Longshot,Chest after defeating Dark Link,yes
 Water Temple,Heart Container,Heart Container - Morpha,Defeat Morpha,yes
 Water Temple,Quest Item,Water Medallion,Ruto gives it to you after Morpha,yes
+Water Temple,Gold Skulltula,Gold Skulltula - Vortex Passage,Adult: in a corner of the underwater passage with the vortexes; use the Iron Boots,yes
+Water Temple,Gold Skulltula,Gold Skulltula - Central Tower,Adult: high inside the central tower; raise the water to the top and use the Longshot,yes
+Water Temple,Gold Skulltula,Gold Skulltula - Behind the Boulders,Adult: at the far end of the rolling boulder passage behind the waterfall,yes
+Water Temple,Gold Skulltula,Gold Skulltula - Falling Platform Room,Adult: high on the wall of the room with the waterfall and platforms that drop; use the Longshot,yes
+Water Temple,Gold Skulltula,Gold Skulltula - Grate Room,Adult: on the bottom level take the west passage and hit the crystal switch behind the grate with a Spin Attack,yes
 Bottom of the Well,Inventory Item,Lens of Truth,Defeat Dead Hand in the Bottom of the Well,yes
+Bottom of the Well,Gold Skulltula,Gold Skulltula - Locked Room 1,Child: behind one of the locked doors off the center room; use the Lens of Truth,yes
+Bottom of the Well,Gold Skulltula,Gold Skulltula - Locked Room 2,Child: behind the other locked door off the center room,yes
+Bottom of the Well,Gold Skulltula,Gold Skulltula - Well Like Like Room,Child: in the room with the Like Like,yes
 Shadow Temple,Equipment,Hover Boots,Defeat Dead Hand in the Shadow Temple,yes
 Shadow Temple,Heart Container,Heart Container - Bongo Bongo,Defeat Bongo Bongo,yes
 Shadow Temple,Quest Item,Shadow Medallion,Impa gives it to you after Bongo Bongo,yes
+Shadow Temple,Gold Skulltula,Gold Skulltula - Hidden Room,Adult: Zelda Central has it behind a fake wall you find with the Lens of Truth; Thonky says the room with the invisible spinning blade,no
+Shadow Temple,Gold Skulltula,Gold Skulltula - Falling Spike Cell,Adult: in one of the cells in the room with the falling spiked ceiling,yes
+Shadow Temple,Gold Skulltula,Gold Skulltula - Single Skull Room,Adult: behind the big skull in the room with one flaming skull,yes
+Shadow Temple,Gold Skulltula,Gold Skulltula - Ghost Ship Room,Adult: where you first see the ghost ship play Scarecrow's Song and Longshot to Pierre,yes
+Shadow Temple,Gold Skulltula,Gold Skulltula - Three Skulls Room,Adult: behind the skulls in the room with three spinning flaming skulls,yes
 Gerudo Valley,Heart Piece,Heart Piece - Cliff Crate,Glide with a Cucco to the crate on the cliff and roll into it (child) or Longshot over (adult),yes
-Gerudo Valley,Heart Piece,Heart Piece - Waterfall Ledge,Glide down with a Cucco to the ledge behind the waterfall (child),yes
+Gerudo Valley,Heart Piece,Heart Piece - Gerudo Valley Waterfall Ledge,Glide down with a Cucco to the ledge behind the waterfall (child),yes
+Gerudo Valley,Gold Skulltula,Gold Skulltula - Waterfall Wall,Child at night: on the wall by the waterfall near the first bridge; use the Slingshot or Boomerang,yes
+Gerudo Valley,Gold Skulltula,Gold Skulltula - Valley Soft Soil,Child: drop bugs on a soft soil patch; Thonky says by the river below the bridge and Zelda Central says on a ledge you glide to with a Cucco,no
+Gerudo Valley,Gold Skulltula,Gold Skulltula - Behind the Tent,Adult at night: behind the carpenters' tent; Hookshot it,yes
+Gerudo Valley,Gold Skulltula,Gold Skulltula - Rock Arch,Adult at night: on the rock arch near the tent,yes
 Gerudo's Fortress,Heart Piece,Heart Piece - Horseback Archery,Score 1000 points at horseback archery (adult),yes
 Gerudo's Fortress,Heart Piece,Heart Piece - Rooftop Chest,Chest on the fortress roof - reach it with the Longshot or Scarecrow's Song (adult),yes
 Gerudo's Fortress,Quest Item,Gerudo's Card,Rescue the four carpenters (adult),yes
 Gerudo's Fortress,Upgrade,Biggest Quiver (50),Score 1500 points at horseback archery (adult),yes
+Gerudo's Fortress,Gold Skulltula,Gold Skulltula - Fortress Wall,Adult at night: high on the rock wall above the fortress; use the Hookshot,yes
+Gerudo's Fortress,Gold Skulltula,Gold Skulltula - Archery Target,Adult at night: on the far target at the horseback archery range (needs the Gerudo Membership Card),yes
 Gerudo Training Ground,Inventory Item,Ice Arrows,Final prize of the Gerudo Training Ground,yes
+Haunted Wasteland,Gold Skulltula,Gold Skulltula - Stone Building,Adult: inside the stone building in the middle of the Wasteland,yes
 Desert Colossus,Heart Piece,Heart Piece - Colossus Bean,Ride the bean platform (planted as a child) up to the rock arch (adult),yes
 Desert Colossus,Song,Requiem of Spirit,Sheik teaches it at the Colossus after you find you can't get through the Spirit Temple yet (adult),yes
 Desert Colossus,Inventory Item,Nayru's Love,Great Fairy near the Spirit Temple - bomb the cracked wall between two palm trees,yes
+Desert Colossus,Gold Skulltula,Gold Skulltula - Oasis Tree,Adult at night: on a palm tree by the dried-up pond,yes
+Desert Colossus,Gold Skulltula,Gold Skulltula - Colossus Soft Soil,Child: drop bugs on the soft soil by the Spirit Temple entrance,yes
+Desert Colossus,Gold Skulltula,Gold Skulltula - Bean Plant Mound,Adult at night: plant a Magic Bean by the Spirit Temple as a child then ride the plant to the second rocky mound,yes
 Spirit Temple,Upgrade,Silver Gauntlets,Spirit Temple - found as a child but only usable as an adult,yes
 Spirit Temple,Equipment,Mirror Shield,Found in the Spirit Temple (adult),yes
 Spirit Temple,Heart Container,Heart Container - Twinrova,Defeat Twinrova,yes
 Spirit Temple,Quest Item,Spirit Medallion,Nabooru gives it to you after Twinrova,yes
+Spirit Temple,Gold Skulltula,Gold Skulltula - Child Grate,Child: across the pit on the grated wall after the first crawlspace,yes
+Spirit Temple,Gold Skulltula,Gold Skulltula - Climbing Wall,Child: opposite the climbing wall in the room after the second crawlspace,yes
+Spirit Temple,Gold Skulltula,Gold Skulltula - Above the Door,Child: above the door in the staircase room before the Iron Knuckle,yes
+Spirit Temple,Gold Skulltula,Gold Skulltula - Boulder Room Niche,Adult: in the rolling boulder room play the Song of Time to move the blue block and Longshot it,yes
+Spirit Temple,Gold Skulltula,Gold Skulltula - Statue Room,Adult: in the big statue room play Scarecrow's Song and Longshot to Pierre near the statue's hands,yes
 Ganon's Castle,Upgrade,Double Defense,Great Fairy outside the castle - lift the stone pillar with the Golden Gauntlets (adult),yes
 Ganon's Castle,Upgrade,Golden Gauntlets,Inside the Shadow Trial of Ganon's Castle,yes
