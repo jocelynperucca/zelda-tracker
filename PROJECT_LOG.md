@@ -11,16 +11,16 @@
 A web app for tracking collectible items across *The Legend of Zelda* games. The user picks a game from a list, sees every trackable item for that game (e.g. heart pieces, upgrades, key items, dungeon items), and checks off what they have collected. Progress is saved in a database, so when the user returns and clicks a game, their checklist is loaded with everything they already marked.
 
 ### Core features (MVP)
-- [ ] List of supported Zelda games
-- [ ] Clicking a game loads its item list from the database
-- [ ] Check / uncheck items to mark them as collected
-- [ ] Progress is saved to the database and restored on reload
-- [ ] Progress summary per game (e.g. "34 / 120 items, 28%")
+- [x] List of supported Zelda games
+- [x] Clicking a game loads its item list from the database
+- [x] Check / uncheck items to mark them as collected
+- [x] Progress is saved to the database and restored on reload
+- [x] Progress summary per game (e.g. "34 / 120 items, 28%")
 
 ### Stretch goals
-- [ ] User accounts so multiple people can keep separate progress
-- [ ] Filter / search items by category (heart pieces, bottles, upgrades, etc.)
-- [ ] Notes on items (where it is found)
+- [x] User accounts so multiple people can keep separate progress
+- [x] Filter / search items by category (heart pieces, bottles, upgrades, etc.)
+- [x] Notes on items (where it is found)
 - [ ] Item icons / images
 - [ ] Mobile-friendly layout
 
@@ -49,11 +49,57 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-11-23 | 1.5 | OoT data: scraper attempt, seed data, verified all 112 items |
 | 2026-11-23 | 1.5 | API routes, login, game list, checklist with collect/uncollect |
 | 2026-11-27 | 2.0 | Presentation deck, Zelda redesign, "Show next item" feature |
-| **Total** | **10.0** | |
+| 2026-11-29 | 3.5 | Presentation: database slides and rewording |
+| 2026-12-06 | 1.0 | Twilight Princess (188 items), type filter, two-user test |
+| **Total** | **14.5** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Twilight Princess, type filter and two-user test (1.0 hr)
+
+**What I did**
+- **Chose game #2: Twilight Princess**, and decided to include everything: 45 Heart Pieces, 8 Heart Containers, 4 Bottles, 7 Hidden Skills, 60 Poe Souls, 24 Golden Bugs, Fused Shadows, Mirror Shards, and the main items, equipment and upgrades. That's **188 items across 29 locations** in playthrough order (`db/data/tp.csv`).
+- **Added three item types:** Hidden Skill, Poe Soul and Golden Bug. They went at the end of the type list so OoT's type ids didn't change, and each got its own color.
+- **Getting the data:**
+  - Zeldapedia's API (the same one I used for OoT) had full tables for Poe Souls, Golden Bugs, Hidden Skills (Howling Stones), Bottles and Heart Containers, plus details for most items.
+  - Its Heart Piece section only gives the count (45), so the first version used placeholders. Two big guide sites (Zelda Wiki and Zelda Dungeon) block AI crawlers in `robots.txt`, so I didn't use them.
+  - Zelda Central allows crawlers and has a 45-piece table with directions. I cross-checked it against Almar's Guides and the Zeldapedia location pages.
+  - Result: **181 of 188 rows verified** against at least two sources. The other 7 are Heart Pieces with only one source.
+- **Type filter and "Hide collected"** on the checklist. The Type dropdown shows each type's count (e.g. "Poe Soul (0/60)") and opens the matching locations. "Hide collected" hides checked items without opening every location. That was a bug I caught while testing.
+- **Two-user test:** a temporary account checked 2 TP items. The other accounts' progress didn't change, and deleting the test account removed its rows (`ON DELETE CASCADE`).
+
+**What I learned / decided**
+- **The schema didn't change at all for game #2.** A new game was just a new CSV and three new rows in `item_types`. Per-game numbering and the composite keys made that possible.
+- **Drafting from memory isn't good enough.** 8 of my 32 placeholder Heart Pieces were in areas that don't have one (the Graveyard and Zora's River/Domain), and the Temple of Time actually has 3. "Light Sword" turned out to be a Hyrule Warriors name; in TP it's the Master Sword filled with light.
+- **Re-seeding wipes progress.** The seed script truncates `user_items`, and editing a CSV renumbers items. Losing some test checkmarks taught me to back up progress **by item name** and match it back after seeding. Names are unique within a game, so all 48 saved rows came back.
+
+**Challenges / questions**
+- Finding a Heart Piece source that allowed automated access took a few tries.
+- 7 Heart Pieces still have only one source.
+
+**Next steps**
+- README setup steps and the final report (due Dec 10).
+- Collaboration hours for the Collaboration and Reviews PDF.
+- Maybe: Gold Skulltulas for OoT, to match TP's Poe Souls and Golden Bugs.
+
+### 2026-11-29 — Presentation: database slides (3.5 hr)
+
+**What I did**
+- **Expanded the database part of the deck** (started Saturday night, finished Sunday):
+  - Split the ERD slide into the **shared catalog** (games → locations → items, plus item_types) and **your progress** (users → user_items)
+  - Added a **design decisions** slide: a row means collected, per-game numbering, calculated counters, rules the database enforces
+  - Added a **key query** slide showing the LEFT JOIN that builds each user's checklist
+- Reworded the constraints card (slide 7) and the LEFT JOIN learning (slide 12).
+- Updated "What's next" now that "Show next item" is done.
+
+**What I learned / decided**
+- **The user filter goes in `ON`, not `WHERE`.** In a LEFT JOIN, filtering by user in `WHERE` drops the NULL rows, so uncollected items would disappear from the checklist.
+- Explaining the database decisions out loud made me understand them better.
+
+**Next steps**
+- Game #2 and the type filter.
 
 ### 2026-11-27 — Presentation, redesign and "Show next item" (2.0 hr)
 
