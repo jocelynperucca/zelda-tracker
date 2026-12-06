@@ -98,8 +98,8 @@ Zora's River,Heart Piece,Heart Piece - Frog Song Game,After playing every song f
 Zora's River,Inventory Item,Magic Bean,Buy from the bean seller by the bridge - each one costs 10 more rupees (child),yes
 Zora's River,Gold Skulltula,Gold Skulltula - River Tree,Child: roll into the tree at the start of Zora's River,yes
 Zora's River,Gold Skulltula,Gold Skulltula - Waterfall Ladder,Child at night: on the ladder out of the water at the end of the river by the waterfall to Zora's Domain; shoot it with the Slingshot,yes
-Zora's River,Gold Skulltula,Gold Skulltula - Canyon Wall,Adult at night: high on the wall by the narrow part of the river between two tall walls; climb the ledge and ladder and use the Hookshot,yes
-Zora's River,Gold Skulltula,Gold Skulltula - Facing the Waterfall,Adult at night: stand with your back to the waterfall to Zora's Domain and look at the wall ahead; Zelda Central says to reach it with the bean plant,no
+Zora's River,Gold Skulltula,Gold Skulltula - Canyon Wall,Adult at night: high on the southern wall above the plateau in the middle of the river; ride the Magic Bean plant up or swim down the narrow stream and climb the ladder then Hookshot it,yes
+Zora's River,Gold Skulltula,Gold Skulltula - Facing the Waterfall,Adult at night: by the last bridge before Zora's Domain stand with your back to the waterfall and look up at the cliff wall ahead; Longshot it (or Hookshot from the fence),yes
 Zora's Domain,Heart Piece,Heart Piece - Torch Puzzle,Light all the torches around the domain with a Deku Stick to open the chest (child),yes
 Zora's Domain,Upgrade,Silver Scale,Win the diving game at the top of the waterfall near King Zora (child),yes
 Zora's Domain,Equipment,Zora Tunic,Thaw King Zora with Blue Fire from the Ice Cavern (adult) or buy it for 300 rupees,yes
@@ -149,11 +149,11 @@ Death Mountain Crater,Gold Skulltula,Gold Skulltula - Bolero Warp Soil,Child: wa
 Fire Temple,Inventory Item,Megaton Hammer,Found in the Fire Temple,yes
 Fire Temple,Heart Container,Heart Container - Volvagia,Defeat Volvagia,yes
 Fire Temple,Quest Item,Fire Medallion,Darunia gives it to you after Volvagia,yes
-Fire Temple,Gold Skulltula,Gold Skulltula - Time Block Room,Adult: from the first lava room go through to the rooms past the totem; play the Song of Time to move the blue block,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Fire Temple Like Like Room,Adult: move the blue block with the Song of Time to reach the room just before the second Flare Dancer; block the flying floor tiles and defeat the Like Like then it is on the back wall,yes
 Fire Temple,Gold Skulltula,Gold Skulltula - Boulder Maze Wall,Adult: bomb the cracked wall in the boulder maze room,yes
-Fire Temple,Gold Skulltula,Gold Skulltula - Fire Temple Like Like Room,Adult: in the room just before the second Flare Dancer fight; block the flying floor tiles and defeat the Like Like then it is on the back wall,yes
-Fire Temple,Gold Skulltula,Gold Skulltula - Scarecrow Room,Adult: in the boulder maze room play Scarecrow's Song and Hookshot to Pierre to reach a hidden room,yes
-Fire Temple,Gold Skulltula,Gold Skulltula - Upper Room,Adult: past the Scarecrow room; Zelda Central puts it in the Megaton Hammer room and Thonky in the round room with 200 rupees,no
+Fire Temple,Gold Skulltula,Gold Skulltula - Scarecrow Room,Adult: in the boulder maze room play Scarecrow's Song and Hookshot to Pierre then ride the platform up to a hidden room,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Upper Room,Adult: go through the door past the Scarecrow room into the big room with the 200 rupee chest; it is on the wall over the lava,yes
+Fire Temple,Gold Skulltula,Gold Skulltula - Behind the Entrance Totem,Adult: smash the totem statue in the entrance room with the Megaton Hammer and go through the locked door behind it; break the rock in front of the Skulltula,yes
 Ice Cavern,Heart Piece,Heart Piece - Ice Cavern,Frozen in red ice (use Blue Fire),yes
 Ice Cavern,Song,Serenade of Water,Sheik teaches it after you finish the Ice Cavern (adult),yes
 Ice Cavern,Equipment,Iron Boots,End of the Ice Cavern before Sheik teaches the Serenade of Water,yes

@@ -87,7 +87,7 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 **Next steps**
 - README setup steps and the final report (due Dec 10).
 - Collaboration hours for the Collaboration and Reviews PDF.
-- Check the remaining unverified rows (7 TP Heart Pieces and 6 OoT Skulltulas) if there's time.
+- ~~Check the remaining unverified rows~~ Done: all 400 items are verified (a third source for 9, and my own checks for the last 4 OoT Skulltulas).
 
 ### 2026-11-29 — Presentation: database slides (3.5 hr)
 
