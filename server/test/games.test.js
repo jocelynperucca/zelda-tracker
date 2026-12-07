@@ -2,11 +2,13 @@ import { describe, it, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { useServer, call, newUser, reseed } from './helpers.js';
+import { readGameCsv } from '../../db/csv.js';
 
 useServer();
 
 // What the CSVs say, so the tests stay right when the game data changes
-const csv = (file) => readFileSync(`db/data/${file}`, 'utf8').trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
+// rows as [location, type, name, hint, verified] (hints may contain quoted commas)
+const csv = (file) => readGameCsv(readFileSync(`db/data/${file}`, 'utf8')).map((r) => [r.location, r.type, r.name, r.hint, r.verified]);
 const DATA = { 'Ocarina of Time': csv('oot.csv'), "Majora's Mask": csv('mm.csv'), 'The Wind Waker': csv('tww.csv'), 'Twilight Princess': csv('tp.csv'), 'Skyward Sword': csv('ss.csv') };
 
 let token;

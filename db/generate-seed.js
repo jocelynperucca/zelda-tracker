@@ -7,7 +7,8 @@
 // - location_no and the location's sort_order follow the order each location FIRST appears
 // - item_no counts up 1, 2, 3... within each game
 // - an item's sort_order counts up within its location
-// Fields must not contain commas.
+// A field that contains a comma goes in double quotes: "Like this, with a comma".
+// A double quote inside a quoted field is written twice: "say ""hi""".
 //
 // Re-seeding KEEPS everyone's progress: collected items are saved by item
 // name before the catalog is reloaded, then matched back to the new item
@@ -15,6 +16,7 @@
 // Games are updated in place rather than truncated, so playthroughs survive.
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { parseCsvLine } from './csv.js';
 
 const GAMES = [
   { title: 'Ocarina of Time', shortName: 'OoT', year: 1998, console: 'Nintendo 64', csv: 'db/data/oot.csv' },
@@ -66,7 +68,7 @@ GAMES.forEach((game, g) => {
   const itemLines = [];
 
   rows.forEach((line, r) => {
-    const cols = line.split(',');
+    const cols = parseCsvLine(line);
     if (cols.length !== 5) throw new Error(`${game.csv} line ${r + 2}: expected 5 columns, got ${cols.length}`);
     const [location, type, name, hint] = cols.map((c) => c.trim());
 

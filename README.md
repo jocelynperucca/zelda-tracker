@@ -120,7 +120,7 @@ Each game is one CSV in `db/data/` with one row per item, in playthrough order:
 location,type,name,hint,verified
 ```
 
-`db/generate-seed.js` turns the CSVs into `db/seed.sql`, and new games are added in its `GAMES` list. The `verified` column records whether a row was checked against at least two sources.
+It's standard CSV: a field that contains a comma goes in double quotes (`"Bomb the wall, then crawl in."`). `db/generate-seed.js` turns the CSVs into `db/seed.sql` (the parser is in `db/csv.js`), and new games are added in its `GAMES` list. The `verified` column records that a row was checked against at least two independent sources; all 810 rows are `yes`.
 
 Sources: [Zeldapedia](https://zelda.fandom.com/) (through its API), [Zelda Central](https://zeldacentral.com/), [Thonky](https://www.thonky.com/) and [Almar's Guides](https://almarsguides.com/). Every game follows its original release (OoT and MM on N64, The Wind Waker on GameCube, TP on GameCube/Wii, Skyward Sword on Wii), not later remakes. I checked each site's `robots.txt` before any automated access and skipped sites that block it.
 

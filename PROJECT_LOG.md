@@ -54,11 +54,39 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 1.0 | Peer-review features (saves, location order, spoiler-free hints), Majora's Mask |
 | 2026-12-06 | 1.0 | Change password, Show/Hide password, setup guide |
 | 2026-12-06 | 2.0 | Sign out everywhere, automated tests, Stats pages, The Wind Waker |
-| **Total** | **19.5** | |
+| 2026-12-06 | 1.0 | Skyward Sword, second sources for every item, clearer hints |
+| **Total** | **20.5** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Skyward Sword, full verification and clearer hints (1.0 hr)
+
+**What I did**
+- **Game #5: Skyward Sword (Wii), 132 items** in 22 locations. It has 24 Heart Pieces, 6 Heart Containers, 5 Bottles and 5 songs, plus two new item types:
+  - **Goddess Cube:** all 27, each with where the cube is, which Goddess Chest it opens and what's inside
+  - **Gratitude Crystal:** 12 quests plus the 15 loose night crystals, which add up to all 80
+- It also has the Tablets, the Triforce pieces, the sword stages, the items, and the wallet and pouch upgrades.
+- **Checked that "verified" really means two sources.** For The Wind Waker and Skyward Sword, some rows (the Treasure Charts, Goddess Cubes and many items) rested on Zeldapedia alone, so I found a second source for each:
+  - All 41 Treasure Charts matched Thonky.
+  - All 8 Triforce chart-to-shard pairings matched Zelda Central's walkthrough.
+  - All 27 Goddess Cubes matched Zelda Central and Thonky.
+  - The items matched Zelda Central's item pages.
+- The last two single-source rows were confirmed through Thonky's walkthroughs: the **Amber Tablet** (Earth Spring) and the **Spoils Bag**. The Spoils Bag check showed I'd put it in the wrong place: you get it **at Outset Island**, not Windfall, so I moved it. **All 810 items now have two sources.**
+- **Made the hints readable.** The old CSV format didn't allow commas, so long hints were run-ons.
+  - I taught the seed script standard CSV quoting (a new `db/csv.js` parser) so hints can use commas.
+  - The 275 longest hints were rewritten with normal punctuation.
+  - A script compared each rewrite with the original and flagged any added or dropped place, item or number. I reviewed the 4 it flagged, and all were fine.
+  - Two vague hints ("the same grotto as the previous Poe") now name the grotto, and every hint now ends with a period.
+
+**What I learned / decided**
+- **Labels should match what was actually done.** I had marked some rows "verified" when only one source backed them. Fixing that was quick, it turned up one real mistake (the Spoils Bag's location), and it made the label trustworthy.
+- **A data-format limit can quietly hurt quality.** "No commas in fields" made the CSV easier to parse but made the hints harder to read. Fixing the parser fixed the root cause.
+- **Rewriting text needs a fact check.** A word-and-number comparison made it safe to reword 275 hints without changing what they say.
+
+**Next steps**
+- Final report and Collaboration PDF (due Dec 10).
 
 ### 2026-12-06 — Sign out everywhere, automated tests, Stats pages and The Wind Waker (2.0 hr)
 
