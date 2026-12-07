@@ -7,7 +7,7 @@ useServer();
 
 // What the CSVs say, so the tests stay right when the game data changes
 const csv = (file) => readFileSync(`db/data/${file}`, 'utf8').trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
-const DATA = { 'Ocarina of Time': csv('oot.csv'), "Majora's Mask": csv('mm.csv'), 'Twilight Princess': csv('tp.csv') };
+const DATA = { 'Ocarina of Time': csv('oot.csv'), "Majora's Mask": csv('mm.csv'), 'The Wind Waker': csv('tww.csv'), 'Twilight Princess': csv('tp.csv') };
 
 let token;
 before(async () => { ({ token } = await newUser('games_user')); });
@@ -19,7 +19,7 @@ describe('GET /api/games', () => {
   it('lists every game oldest first, with item totals matching the CSVs', async () => {
     const r = await call('GET', '/games', { token });
     assert.equal(r.status, 200);
-    assert.deepEqual(r.body.map((g) => g.title), ['Ocarina of Time', "Majora's Mask", 'Twilight Princess']);
+    assert.deepEqual(r.body.map((g) => g.title), ['Ocarina of Time', "Majora's Mask", 'The Wind Waker', 'Twilight Princess']);
     for (const g of r.body) {
       assert.equal(g.total, DATA[g.title].length, `${g.title} total`);
       assert.equal(g.collected, 0);

@@ -33,6 +33,8 @@
   --t-golden-bug: #f0e36a;
   --t-gold-skulltula: #d9b26f;
   --t-mask: #ff9f80;
+  --t-treasure-chart: #4fc1b0;
+  --t-triforce-shard: #ffd75e;
 
   color-scheme: dark;
   font-family: var(--font-body);

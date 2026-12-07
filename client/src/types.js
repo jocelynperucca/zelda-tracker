@@ -2,7 +2,7 @@
 export const TYPE_ORDER = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
-  'Mask', 'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
+  'Mask', 'Triforce Shard', 'Treasure Chart', 'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
 ]
 export const typeRank = (type) => (TYPE_ORDER.includes(type) ? TYPE_ORDER.indexOf(type) : TYPE_ORDER.length)
 // "Heart Piece" -> "type-heart-piece" (see the .type-* rules in App.css)

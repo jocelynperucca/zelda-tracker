@@ -448,6 +448,8 @@ button.user-pill.active { border-color: var(--gold); color: var(--text); }
 .type-golden-bug { --tc: var(--t-golden-bug); }
 .type-gold-skulltula { --tc: var(--t-gold-skulltula); }
 .type-mask { --tc: var(--t-mask); }
+.type-treasure-chart { --tc: var(--t-treasure-chart); }
+.type-triforce-shard { --tc: var(--t-triforce-shard); }
 
 /* ---------- view toggle ---------- */
 .mode-toggle {
