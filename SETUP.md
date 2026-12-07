@@ -68,7 +68,7 @@ Leave the other two lines as they are; they match the database Docker creates.
 ```bash
 npm run db           # starts PostgreSQL in Docker (the first time downloads it, ~1 min)
 npm run db:schema    # creates the 7 tables
-npm run db:seed      # loads all five games: OoT, MM, The Wind Waker, TP and Skyward Sword
+npm run db:seed      # loads all six games: OoT, MM, The Wind Waker, TP, Skyward Sword and Breath of the Wild
 ```
 
 `db:seed` should end by printing each game, for example `Majora's Mask: 28 locations, 126 items`.
@@ -140,7 +140,7 @@ With the database container running (`npm run db`):
 npm test
 ```
 
-This builds a separate `zelda_test` database, loads the schema and all five games, runs the API tests in `server/test/`, and deletes `zelda_test` again. It takes about 15 seconds and never touches your real accounts or progress. You should see `pass 46` and `fail 0` at the end.
+This builds a separate `zelda_test` database, loads the schema and all six games, runs the API tests in `server/test/`, and deletes `zelda_test` again. It takes about 15 seconds and never touches your real accounts or progress. You should see `pass 46` and `fail 0` at the end.
 
 ## Starting over
 

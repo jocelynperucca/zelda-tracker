@@ -9,7 +9,7 @@ useServer();
 // What the CSVs say, so the tests stay right when the game data changes
 // rows as [location, type, name, hint, verified] (hints may contain quoted commas)
 const csv = (file) => readGameCsv(readFileSync(`db/data/${file}`, 'utf8')).map((r) => [r.location, r.type, r.name, r.hint, r.verified]);
-const DATA = { 'Ocarina of Time': csv('oot.csv'), "Majora's Mask": csv('mm.csv'), 'The Wind Waker': csv('tww.csv'), 'Twilight Princess': csv('tp.csv'), 'Skyward Sword': csv('ss.csv') };
+const DATA = { 'Ocarina of Time': csv('oot.csv'), "Majora's Mask": csv('mm.csv'), 'The Wind Waker': csv('tww.csv'), 'Twilight Princess': csv('tp.csv'), 'Skyward Sword': csv('ss.csv'), 'Breath of the Wild': csv('botw.csv') };
 
 let token;
 before(async () => { ({ token } = await newUser('games_user')); });
@@ -21,7 +21,7 @@ describe('GET /api/games', () => {
   it('lists every game oldest first, with item totals matching the CSVs', async () => {
     const r = await call('GET', '/games', { token });
     assert.equal(r.status, 200);
-    assert.deepEqual(r.body.map((g) => g.title), ['Ocarina of Time', "Majora's Mask", 'The Wind Waker', 'Twilight Princess', 'Skyward Sword']);
+    assert.deepEqual(r.body.map((g) => g.title), ['Ocarina of Time', "Majora's Mask", 'The Wind Waker', 'Twilight Princess', 'Skyward Sword', 'Breath of the Wild']);
     for (const g of r.body) {
       assert.equal(g.total, DATA[g.title].length, `${g.title} total`);
       assert.equal(g.collected, 0);

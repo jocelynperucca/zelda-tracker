@@ -459,6 +459,10 @@ button.user-pill.active { border-color: var(--gold); color: var(--text); }
 .type-triforce-shard { --tc: var(--t-triforce-shard); }
 .type-goddess-cube { --tc: var(--t-goddess-cube); }
 .type-gratitude-crystal { --tc: var(--t-gratitude-crystal); }
+.type-shrine { --tc: var(--t-shrine); }
+.type-sheikah-tower { --tc: var(--t-sheikah-tower); }
+.type-champion-ability { --tc: var(--t-champion-ability); }
+.type-memory { --tc: var(--t-memory); }
 
 /* ---------- view toggle ---------- */
 .mode-toggle {

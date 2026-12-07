@@ -9,6 +9,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 | The Wind Waker (GameCube, 2002) | 152 | 52 | Heart Pieces and Containers, Bottles, Songs, 8 Triforce Shards, 41 Treasure Charts + 8 Triforce Charts, Pearls, Equipment, Upgrades, Inventory Items |
 | Twilight Princess (GameCube/Wii, 2006) | 188 | 29 | Heart Pieces and Containers, Bottles, Hidden Skills, Quest Items, Equipment, Upgrades, Inventory Items, 60 Poe Souls, 24 Golden Bugs |
 | Skyward Sword (Wii, 2011) | 132 | 22 | Heart Pieces and Containers, Bottles, Songs, 27 Goddess Cubes, 80 Gratitude Crystals (12 quests + 15 loose), Tablets, Triforce pieces, Equipment, Upgrades, Inventory Items |
+| Breath of the Wild (Switch/Wii U, 2017) | 167 | 16 | All 120 Shrines, 15 Sheikah Towers, the 4 Divine Beasts (Heart Containers and Champion abilities), 18 Captured Memories, key items. Grouped by tower region; DLC shrines and Korok Seeds are left out |
 
 ## Features
 
@@ -122,9 +123,9 @@ Each game is one CSV in `db/data/` with one row per item, in playthrough order:
 location,type,name,hint,verified
 ```
 
-It's standard CSV: a field that contains a comma goes in double quotes (`"Bomb the wall, then crawl in."`). `db/generate-seed.js` turns the CSVs into `db/seed.sql` (the parser is in `db/csv.js`), and new games are added in its `GAMES` list. The `verified` column records that a row was checked against at least two independent sources; all 810 rows are `yes`.
+It's standard CSV: a field that contains a comma goes in double quotes (`"Bomb the wall, then crawl in."`). `db/generate-seed.js` turns the CSVs into `db/seed.sql` (the parser is in `db/csv.js`), and new games are added in its `GAMES` list. The `verified` column records that a row was checked against at least two independent sources; all 977 rows are `yes`.
 
-Sources: [Zeldapedia](https://zelda.fandom.com/) (through its API), [Zelda Central](https://zeldacentral.com/), [Thonky](https://www.thonky.com/) and [Almar's Guides](https://almarsguides.com/). Every game follows its original release (OoT and MM on N64, The Wind Waker on GameCube, TP on GameCube/Wii, Skyward Sword on Wii), not later remakes. I checked each site's `robots.txt` before any automated access and skipped sites that block it.
+Sources: [Zeldapedia](https://zelda.fandom.com/) (through its API), [Zelda Central](https://zeldacentral.com/), [Thonky](https://www.thonky.com/) and [Almar's Guides](https://almarsguides.com/). Every game follows its original release (OoT and MM on N64, The Wind Waker on GameCube, TP on GameCube/Wii, Skyward Sword on Wii, Breath of the Wild without its DLC), not later remakes. I checked each site's `robots.txt` before any automated access and skipped sites that block it.
 
 ## Project structure
 

@@ -37,6 +37,10 @@
   --t-triforce-shard: #ffd75e;
   --t-goddess-cube: #8fd3ff;
   --t-gratitude-crystal: #ff8fb3;
+  --t-shrine: #4fa8ff;
+  --t-sheikah-tower: #5fd3c6;
+  --t-champion-ability: #b5e36a;
+  --t-memory: #d9c49a;
 
   color-scheme: dark;
   font-family: var(--font-body);

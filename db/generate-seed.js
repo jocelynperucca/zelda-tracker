@@ -25,6 +25,7 @@ const GAMES = [
   { title: "Majora's Mask", shortName: 'MM', year: 2000, console: 'Nintendo 64', csv: 'db/data/mm.csv' },
   { title: 'The Wind Waker', shortName: 'TWW', year: 2002, console: 'GameCube', csv: 'db/data/tww.csv' },
   { title: 'Skyward Sword', shortName: 'SS', year: 2011, console: 'Wii', csv: 'db/data/ss.csv' },
+  { title: 'Breath of the Wild', shortName: 'BotW', year: 2017, console: 'Switch / Wii U', csv: 'db/data/botw.csv' },
 ];
 
 // New types go at the END so existing type ids don't change.
@@ -32,6 +33,7 @@ const ITEM_TYPES = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
   'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula', 'Mask', 'Treasure Chart', 'Triforce Shard', 'Goddess Cube', 'Gratitude Crystal',
+  'Shrine', 'Sheikah Tower', 'Champion Ability', 'Memory',
 ];
 
 const sql = (v) => (v === null || v === '' ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);
