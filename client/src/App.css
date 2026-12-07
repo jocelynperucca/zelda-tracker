@@ -163,6 +163,17 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 button.nav-link { font-weight: 700; white-space: nowrap; }
 button.nav-link.active { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 
+.checklist-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* All games / one game tabs (full titles on wide screens, short names on phones) */
+.stats-tabs { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; border-radius: 18px; }
+.stats-tabs .tab-short { display: none; }
+@media (max-width: 640px) {
+  .stats-tabs .tab-long { display: none; }
+  .stats-tabs .tab-short { display: inline; }
+}
+.stats-games.one { grid-template-columns: minmax(0, 1fr); }
+
 .stat-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

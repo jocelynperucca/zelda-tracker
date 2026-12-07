@@ -5,7 +5,7 @@ import NextItem from './NextItem'
 import SaveBar from './SaveBar'
 import Hint from './Hint'
 import { typeRank, typeClass } from './types'
-import { readSave, writeSave } from './savePrefs'
+import { readSave, writeSave, readStatsPicks, writeStatsPicks } from './savePrefs'
 
 
 // Spoiler-free play: 'show' = hints visible, 'tap' = tap each one to reveal it, 'off' = no hints
@@ -14,7 +14,7 @@ const readHintMode = () => { try { return localStorage.getItem(HINT_KEY) || 'sho
 const writeHintMode = (mode) => { try { localStorage.setItem(HINT_KEY, mode) } catch { /* storage blocked */ } }
 
 
-function Checklist({ gameId, onBack, onAuthError }) {
+function Checklist({ gameId, onBack, onOpenStats, onAuthError }) {
   const [data, setData] = useState(null) // { game, playthrough, locations: [{ locationNo, name, items: [...] }] }
   const [playthroughs, setPlaythroughs] = useState(null) // my saves for this game: [{ id, name, collected }]
   const [playthroughId, setPlaythroughId] = useState(null) // the save being shown
@@ -89,6 +89,12 @@ function Checklist({ gameId, onBack, onAuthError }) {
     }
   }
 
+  // Open this game's stats, showing the save that's open here
+  function viewStats() {
+    writeStatsPicks({ ...readStatsPicks(), [gameId]: playthroughId })
+    onOpenStats(gameId)
+  }
+
   // Save management (SaveBar shows any error these throw)
   function switchSave(id) {
     setData(null)
@@ -146,7 +152,10 @@ function Checklist({ gameId, onBack, onAuthError }) {
 
   return (
     <section>
-      <button className="link back" onClick={onBack}>← All games</button>
+      <div className="checklist-nav">
+        <button className="link back" onClick={onBack}>← All games</button>
+        <button className="link" onClick={viewStats}>View stats →</button>
+      </div>
       <div className="game-header">
         <div>
           <p className="eyebrow">{data.game.console} · {data.game.release_year}</p>

@@ -92,6 +92,23 @@ describe('GET /api/stats', () => {
     assert.deepEqual(times, [...times].sort((a, b) => b - a));
   });
 
+  it('?game= narrows every section to one game', async () => {
+    const { body } = await call('GET', `/stats?playthroughs=${main}&game=${tp}`, { token });
+    assert.equal(body.game, tp);
+    assert.deepEqual(body.games.map((g) => g.id), [tp]);
+    assert.equal(body.overview.total, csvRows('tp.csv'));
+    assert.equal(body.byType.reduce((n, t) => n + t.total, 0), csvRows('tp.csv'), 'only TP item types');
+    assert.ok(body.recent.every((r) => r.short_name === 'TP'));
+    assert.ok(body.almostDone.every((a) => a.game_id === tp));
+    const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM locations WHERE game_id = $1', [tp]);
+    assert.equal(body.overview.locationsTotal, rows[0].n);
+  });
+
+  it('rejects a bad or unknown ?game=', async () => {
+    assert.equal((await call('GET', '/stats?game=abc', { token })).status, 400);
+    assert.equal((await call('GET', '/stats?game=999', { token })).status, 404);
+  });
+
   it('falls back to UTC for an unknown time zone', async () => {
     const r = await call('GET', '/stats?tz=Not/AZone', { token });
     assert.equal(r.status, 200);

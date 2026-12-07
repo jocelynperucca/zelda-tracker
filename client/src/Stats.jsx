@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
 import { typeRank, typeClass } from './types'
-import { writeSave } from './savePrefs'
-
-// Which save to use for each game on this page: { [gameId]: playthroughId }, per device
-const PICKS_KEY = 'zeldaTrackerStatsSaves'
-const readPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY)) || {} } catch { return {} } }
-const writePicks = (picks) => { try { localStorage.setItem(PICKS_KEY, JSON.stringify(picks)) } catch { /* storage blocked */ } }
+import { writeSave, readStatsPicks, writeStatsPicks } from './savePrefs'
 
 const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0)
 const timeZone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch { return 'UTC' } })()
@@ -24,23 +19,31 @@ function timeAgo(iso) {
   return 'just now'
 }
 
-function Stats({ onOpenGame, onAuthError }) {
-  const [picks, setPicks] = useState(readPicks)
+function Stats({ initialGame = null, onOpenGame, onAuthError }) {
+  const [picks, setPicks] = useState(readStatsPicks)
+  const [game, setGame] = useState(initialGame) // null = all games, or one game id
+  const [gameList, setGameList] = useState([]) // every game, for the tabs
   const [stats, setStats] = useState(null)
   const [error, setError] = useState(null)
 
   const load = useCallback(() => {
     const ids = Object.values(picks).join(',')
-    api(`/stats?playthroughs=${ids}&tz=${encodeURIComponent(timeZone)}`)
+    const gameQuery = game ? `&game=${game}` : ''
+    api(`/stats?playthroughs=${ids}${gameQuery}&tz=${encodeURIComponent(timeZone)}`)
       .then(setStats)
       .catch((err) => (err.status === 401 ? onAuthError() : setError(err.message)))
-  }, [picks, onAuthError])
+  }, [picks, game, onAuthError])
   useEffect(load, [load])
+
+  // Every game for the tabs, even when the page opens on a single game
+  useEffect(() => {
+    api('/games').then(setGameList).catch(() => {})
+  }, [])
 
   function pickSave(gameId, playthroughId) {
     const next = { ...picks, [gameId]: playthroughId }
     setPicks(next)
-    writePicks(next)
+    writeStatsPicks(next)
   }
 
   // Jump to a game's checklist, showing the same save the stats are using
@@ -54,11 +57,24 @@ function Stats({ onOpenGame, onAuthError }) {
 
   const { overview, games, byType, almostDone, activity, recent } = stats
   const started = games.some((g) => g.collected > 0)
+  const one = stats.game !== null // showing a single game
+  const tabs = gameList.length ? gameList : games
 
   return (
     <section className="stats">
       <p className="eyebrow">Your adventures</p>
       <h1 className="page-title">Stats</h1>
+
+      {/* ---- All games, or just one ---- */}
+      <div className="mode-toggle stats-tabs" role="group" aria-label="Show stats for">
+        <button className={!game ? 'active' : ''} aria-pressed={!game} onClick={() => setGame(null)}>All games</button>
+        {tabs.map((g) => (
+          <button key={g.id} className={game === g.id ? 'active' : ''} aria-pressed={game === g.id} onClick={() => setGame(g.id)}>
+            <span className="tab-long">{g.title}</span>
+            <span className="tab-short" aria-hidden="true">{g.short_name}</span>
+          </button>
+        ))}
+      </div>
 
       {/* ---- Overview ---- */}
       <div className="stat-tiles">
@@ -67,11 +83,19 @@ function Stats({ onOpenGame, onAuthError }) {
           <span className="stat-value">{overview.collected}</span>
           <span className="stat-sub">of {overview.total} · {pct(overview.collected, overview.total)}%</span>
         </div>
-        <div className="panel stat-tile">
-          <span className="stat-label">Games at 100%</span>
-          <span className="stat-value">{overview.gamesComplete}</span>
-          <span className="stat-sub">of {games.length}</span>
-        </div>
+        {one ? (
+          <div className="panel stat-tile">
+            <span className="stat-label">Locations done</span>
+            <span className="stat-value">{overview.locationsComplete}</span>
+            <span className="stat-sub">of {overview.locationsTotal}</span>
+          </div>
+        ) : (
+          <div className="panel stat-tile">
+            <span className="stat-label">Games at 100%</span>
+            <span className="stat-value">{overview.gamesComplete}</span>
+            <span className="stat-sub">of {games.length}</span>
+          </div>
+        )}
         <div className="panel stat-tile">
           <span className="stat-label">This week</span>
           <span className="stat-value">{overview.thisWeek}</span>
@@ -85,8 +109,8 @@ function Stats({ onOpenGame, onAuthError }) {
       </div>
 
       {/* ---- Per game, with a save picker ---- */}
-      <h2 className="stats-heading">Games</h2>
-      <div className="stats-games">
+      <h2 className="stats-heading">{one ? 'Progress' : 'Games'}</h2>
+      <div className={one ? 'stats-games one' : 'stats-games'}>
         {games.map((g) => (
           <div key={g.id} className="panel stats-game">
             <div className="stats-game-top">
@@ -115,7 +139,7 @@ function Stats({ onOpenGame, onAuthError }) {
       <div className="stats-columns">
         {/* ---- By type, across all games ---- */}
         <div className="panel stats-card">
-          <h2>By type, all games</h2>
+          <h2>{one ? 'By type' : 'By type, all games'}</h2>
           {[...byType]
             .sort((a, b) => typeRank(a.type) - typeRank(b.type))
             .map((t) => (
@@ -142,7 +166,7 @@ function Stats({ onOpenGame, onAuthError }) {
                 {almostDone.map((a) => (
                   <li key={`${a.game_id}-${a.location}`}>
                     <button className="link almost-place" onClick={() => open(a.game_id, a.playthrough_id)}>
-                      {a.location} <span className="muted small">· {a.short_name}</span>
+                      {a.location} {!one && <span className="muted small">· {a.short_name}</span>}
                     </button>
                     <span className="almost-left">{a.remaining} left</span>
                     <span className="muted small almost-missing">{a.missing.join(', ')}</span>
@@ -163,7 +187,7 @@ function Stats({ onOpenGame, onAuthError }) {
                   <li key={i}>
                     <span className={`dot ${typeClass(r.type)}`} aria-hidden="true" />
                     <span className="recent-name">{r.name}</span>
-                    <span className="muted small">{r.short_name} · {r.save} · {timeAgo(r.collected_at)}</span>
+                    <span className="muted small">{one ? '' : `${r.short_name} · `}{r.save} · {timeAgo(r.collected_at)}</span>
                   </li>
                 ))}
               </ul>

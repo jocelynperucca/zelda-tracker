@@ -17,6 +17,8 @@ function App() {
   // Going home (logo or "All games") always shows the game list
   const goHome = () => { setSelectedGameId(null); setPage('games') }
   const openGame = (gameId) => { setSelectedGameId(gameId); setPage('games') }
+  const [statsGame, setStatsGame] = useState(null) // which game the Stats page opens on (null = all)
+  const openStats = (gameId = null) => { setStatsGame(gameId); setPage('stats') }
 
   // If a token was saved from last time, ask the server who it belongs to.
   useEffect(() => {
@@ -57,7 +59,7 @@ function App() {
           <span>Zelda Item Tracker</span>
         </button>
         <div className="user">
-          <button className={page === 'stats' ? 'link nav-link active' : 'link nav-link'} onClick={() => setPage('stats')}>
+          <button className={page === 'stats' ? 'link nav-link active' : 'link nav-link'} onClick={() => openStats(null)}>
             Stats
           </button>
           <button
@@ -74,11 +76,12 @@ function App() {
       {page === 'account' ? (
         <Account user={user} onBack={goHome} onAuthError={logOut} />
       ) : page === 'stats' ? (
-        <Stats onOpenGame={openGame} onAuthError={logOut} />
+        // key: opening Stats for a different game starts the page fresh on that game
+        <Stats key={statsGame ?? 'all'} initialGame={statsGame} onOpenGame={openGame} onAuthError={logOut} />
       ) : selectedGameId === null ? (
         <GameList onSelect={setSelectedGameId} onAuthError={logOut} />
       ) : (
-        <Checklist gameId={selectedGameId} onBack={goHome} onAuthError={logOut} />
+        <Checklist gameId={selectedGameId} onBack={goHome} onOpenStats={openStats} onAuthError={logOut} />
       )}
     </main>
   )
