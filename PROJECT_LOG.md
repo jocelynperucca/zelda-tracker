@@ -53,11 +53,47 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 2.0 | Twilight Princess (188 items), OoT Gold Skulltulas, filter, search, mobile check |
 | 2026-12-06 | 1.0 | Peer-review features (saves, location order, spoiler-free hints), Majora's Mask |
 | 2026-12-06 | 1.0 | Change password, Show/Hide password, setup guide |
-| **Total** | **17.5** | |
+| 2026-12-06 | 2.0 | Sign out everywhere, automated tests, Stats pages, The Wind Waker |
+| **Total** | **19.5** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Sign out everywhere, automated tests, Stats pages and The Wind Waker (2.0 hr)
+
+**What I did**
+- **Sign out everywhere:** migration `003` adds `users.tokens_valid_after`. Every request now checks it, and a token issued before that time gets 401. Changing your password moves it to now, which signs out every other device while this one gets a fresh token. There's also a new **Sign out other devices** button on the Account page. Tokens for deleted accounts are rejected too.
+- **Automated tests (`npm test`):** 42 tests with Node's built-in test runner. The script builds a throwaway `zelda_test` database, starts the API inside the test process, runs the tests, and drops the database again, so real data is never touched. They cover:
+  - accounts, passwords and signing out everywhere
+  - the game data, checked against the CSVs
+  - saves, including that nobody can touch someone else's
+  - the composite foreign key and the cascades, tested straight in SQL
+  - re-seeding keeping progress
+  - the stats API
+- To make that possible I split the server into `app.js` (builds the Express app) and `index.js` (starts it on a port).
+- **Stats page** (Stats in the top bar):
+  - Overview tiles: items collected, games at 100%, this week, streak
+  - Progress per game, with a save picker
+  - Totals for each item type across all games
+  - An **Almost done** list of places with 1–2 items left, which links to that checklist
+  - Recent checkmarks, and a 30-day activity chart with a table version
+- **Per-game stats:** tabs for All games or one game. A **View stats** link on each checklist opens that game's stats on the same save. With one game selected, "Locations done" replaces "Games at 100%".
+- **Game #4: The Wind Waker (GameCube), 152 items** across 52 islands and dungeons. Includes 44 Heart Pieces, 41 Treasure Charts plus 8 Triforce Charts, 8 Triforce Shards, songs, Bottles, Pearls and Great Fairy upgrades. Two new item types: Treasure Chart and Triforce Shard.
+- **Small fixes:** the Stats link squeezed the username off the top bar on phones, so narrow screens now show just the Triforce. "Recently collected" now lines up with the bottom of the By type panel.
+
+**What I learned / decided**
+- **SQL can do the analysis.** Each stats section is one query:
+  - `GROUP BY` across three tables for the type totals
+  - `GROUP BY` + `HAVING` for "Almost done"
+  - `AT TIME ZONE` to count checkmarks per *local* day, so a 10 PM checkmark in Utah counts for the right date
+- **Sharing one CTE kept the stats consistent.** The "which save for each game" logic is written once and reused by every query, so adding a `?game=` filter was a single line in that shared part.
+- **Tests caught problems in my test scripts, not just the app.** For example, a page reload sent the browser back to the game list. Writing the checks down made each fix easy to confirm.
+- **Not every source is right.** One guide's Wind Waker Heart Piece list contradicted the wiki (it counted Triforce Chart rewards as Heart Pieces), so I used the two guides that agreed with each other and with the wiki's chart table.
+- **Version differences again.** The Wind Waker HD adds Treasure Charts 42–46 and moves some items, so I kept to the GameCube original, as with the other games.
+
+**Next steps**
+- Final report and Collaboration PDF (due Dec 10).
 
 ### 2026-12-06 — Change password, Show/Hide password and setup guide (1.0 hr)
 
