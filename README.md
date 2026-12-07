@@ -5,6 +5,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 | Game | Items | Locations | What's tracked |
 |------|------:|----------:|----------------|
 | Ocarina of Time (N64, 1998) | 212 | 33 | Heart Pieces and Containers, Bottles, Songs, Quest Items, Equipment, Upgrades, Inventory Items, 100 Gold Skulltulas |
+| Majora's Mask (N64, 2000) | 126 | 28 | Heart Pieces and Containers, Bottles, Songs, 24 Masks, Quest Items, Equipment, Upgrades, Inventory Items |
 | Twilight Princess (GameCube/Wii, 2006) | 188 | 29 | Heart Pieces and Containers, Bottles, Hidden Skills, Quest Items, Equipment, Upgrades, Inventory Items, 60 Poe Souls, 24 Golden Bugs |
 
 ## Features

@@ -19,7 +19,7 @@ const writeHintMode = (mode) => { try { localStorage.setItem(HINT_KEY, mode) } c
 const TYPE_ORDER = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
-  'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
+  'Mask', 'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
 ]
 const typeRank = (type) => (TYPE_ORDER.includes(type) ? TYPE_ORDER.indexOf(type) : TYPE_ORDER.length)
 // "Heart Piece" -> "heart-piece", used for the color of each type

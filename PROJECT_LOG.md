@@ -51,11 +51,45 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-11-27 | 2.0 | Presentation deck, Zelda redesign, "Show next item" feature |
 | 2026-11-29 | 3.5 | Presentation: database slides and rewording |
 | 2026-12-06 | 2.0 | Twilight Princess (188 items), OoT Gold Skulltulas, filter, search, mobile check |
-| **Total** | **15.5** | |
+| 2026-12-06 | 1.0 | Peer-review features (saves, location order, spoiler-free hints), Majora's Mask |
+| **Total** | **16.5** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Peer-review features and Majora's Mask (1.0 hr)
+
+**What I did**
+- **Went through my peer reviews** and checked each point against the code:
+
+  | Review point | Result |
+  |---|---|
+  | Enter data from a CSV; pick game #2 early | Already done |
+  | Show "3 / 5" counts on collapsed locations | Already done |
+  | Make check/uncheck safe to repeat (`ON CONFLICT DO NOTHING`) | Already done |
+  | Give locations their own `sort_order` | **Built** |
+  | Add a playthroughs table for multiple saves | **Built** |
+  | A "discover" mode that hides hints | **Built** (spoiler-free hints) |
+  | Where is the JWT stored? | localStorage; not documented yet |
+  | Other games, e.g. Skyrim? | The schema supports any game: a new game is just a CSV |
+
+- **Saves (playthroughs):** a new `playthroughs` table sits between `users` and `user_items`, so each user can keep several saves per game ("Main", "Randomizer"…). A composite foreign key `(playthrough_id, game_id) → playthroughs(id, game_id)` makes it impossible to check off an OoT item in a TP save; I tested that the database refuses it. In the app, a Save dropdown on the checklist has New / Rename / Delete, and game cards show the most recently played save.
+- **Location `sort_order`:** playthrough order now comes from `locations.sort_order`, so `location_no` is only an identifier.
+- **Migrations:** both changes went in as numbered files in `db/migrations/`, applied with a new `npm run db:migrate` script, so the live database kept every account and checkmark. Existing progress became a save called "Main". I also made `npm run db:seed` keep progress by itself: it saves checked items by name, reloads the catalog, and matches them back.
+- **Spoiler-free hints:** a Hints setting (Show / Tap to reveal / Off). When hints are hidden, search skips hint text so it can't give anything away.
+- **Tested** with 20 API checks (including that users can't see or change each other's saves), browser tests of the save switcher and hint modes on desktop and phone, and a fresh install on a throwaway database.
+- **Game #3: Majora's Mask (N64), 126 items in 28 locations:** 52 Heart Pieces, 4 Heart Containers, 24 Masks (a new item type), 10 songs, 6 Bottles, plus items, equipment, upgrades and the Boss Remains. Zeldapedia's API had the masks, Bottles, songs and item details; Zelda Central's guide had all 52 Heart Pieces, and Thonky confirmed every one. Every row is verified by two sources.
+
+**What I learned / decided**
+- **Migrations instead of rebuilding.** `db:schema` drops every table, which is fine on day one but would delete real accounts now. A migration changes the live database in place (`ALTER TABLE`, then move the data), and running each one inside a transaction means a failure leaves nothing half-done.
+- **The composite-key idea carried over.** The same trick from the ERD (sharing `game_id` across two foreign keys) protects saves too, so it's enforced by the database, not just the API.
+- **Version differences matter.** The 3DS remake of Majora's Mask swaps a Heart Piece and a Bottle and renames a mask (Circus Leader's → Troupe Leader's), so I checked that every source was about the N64 version.
+- **Peer review caught a real design flaw** (progress keyed on user + game) that was cheap to fix now and would have been painful later, just as the reviewer said.
+
+**Next steps**
+- Document where the JWT is stored and how long it lasts.
+- Final report and Collaboration PDF (due Dec 10).
 
 ### 2026-12-06 — Twilight Princess, Gold Skulltulas, search and mobile layout (2.0 hr)
 

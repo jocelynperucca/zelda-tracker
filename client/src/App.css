@@ -288,6 +288,7 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 .type-poe-soul { --tc: var(--t-poe-soul); }
 .type-golden-bug { --tc: var(--t-golden-bug); }
 .type-gold-skulltula { --tc: var(--t-gold-skulltula); }
+.type-mask { --tc: var(--t-mask); }
 
 /* ---------- view toggle ---------- */
 .mode-toggle {

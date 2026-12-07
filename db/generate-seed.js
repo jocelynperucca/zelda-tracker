@@ -19,13 +19,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const GAMES = [
   { title: 'Ocarina of Time', shortName: 'OoT', year: 1998, console: 'Nintendo 64', csv: 'db/data/oot.csv' },
   { title: 'Twilight Princess', shortName: 'TP', year: 2006, console: 'GameCube / Wii', csv: 'db/data/tp.csv' },
+  // New games go at the END: a game's id is its position here, and saves point at that id.
+  { title: "Majora's Mask", shortName: 'MM', year: 2000, console: 'Nintendo 64', csv: 'db/data/mm.csv' },
 ];
 
 // New types go at the END so existing type ids don't change.
 const ITEM_TYPES = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
-  'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
+  'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula', 'Mask',
 ];
 
 const sql = (v) => (v === null || v === '' ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);
