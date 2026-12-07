@@ -4,26 +4,15 @@ import ProgressRing from './ProgressRing'
 import NextItem from './NextItem'
 import SaveBar from './SaveBar'
 import Hint from './Hint'
+import { typeRank, typeClass } from './types'
+import { readSave, writeSave } from './savePrefs'
 
-// Remember which save was last open for each game (per device; falls back to the most recent save)
-const saveKey = (gameId) => `zeldaTrackerSave:${gameId}`
-const readSave = (gameId) => { try { return Number(localStorage.getItem(saveKey(gameId))) || null } catch { return null } }
-const writeSave = (gameId, id) => { try { localStorage.setItem(saveKey(gameId), String(id)) } catch { /* storage blocked */ } }
 
 // Spoiler-free play: 'show' = hints visible, 'tap' = tap each one to reveal it, 'off' = no hints
 const HINT_KEY = 'zeldaTrackerHints'
 const readHintMode = () => { try { return localStorage.getItem(HINT_KEY) || 'show' } catch { return 'show' } }
 const writeHintMode = (mode) => { try { localStorage.setItem(HINT_KEY, mode) } catch { /* storage blocked */ } }
 
-// Order of the counters in the Progress panel
-const TYPE_ORDER = [
-  'Heart Piece', 'Heart Container', 'Bottle', 'Song',
-  'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
-  'Mask', 'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula',
-]
-const typeRank = (type) => (TYPE_ORDER.includes(type) ? TYPE_ORDER.indexOf(type) : TYPE_ORDER.length)
-// "Heart Piece" -> "heart-piece", used for the color of each type
-const typeClass = (type) => 'type-' + type.toLowerCase().replace(/[^a-z]+/g, '-')
 
 function Checklist({ gameId, onBack, onAuthError }) {
   const [data, setData] = useState(null) // { game, playthrough, locations: [{ locationNo, name, items: [...] }] }

@@ -140,7 +140,7 @@ With the database container running (`npm run db`):
 npm test
 ```
 
-This builds a separate `zelda_test` database, loads the schema and all three games, runs the API tests in `server/test/`, and deletes `zelda_test` again. It takes about 15 seconds and never touches your real accounts or progress. You should see `pass 31` and `fail 0` at the end.
+This builds a separate `zelda_test` database, loads the schema and all three games, runs the API tests in `server/test/`, and deletes `zelda_test` again. It takes about 15 seconds and never touches your real accounts or progress. You should see `pass 40` and `fail 0` at the end.
 
 ## Starting over
 

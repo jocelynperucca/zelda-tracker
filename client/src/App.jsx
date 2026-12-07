@@ -4,6 +4,7 @@ import Login from './Login'
 import GameList from './GameList'
 import Checklist from './Checklist'
 import Account from './Account'
+import Stats from './Stats'
 import Triforce from './Triforce'
 import './App.css'
 
@@ -11,10 +12,11 @@ function App() {
   const [user, setUser] = useState(null)
   const [checkingLogin, setCheckingLogin] = useState(Boolean(getToken()))
   const [selectedGameId, setSelectedGameId] = useState(null) // null = show the game list
-  const [showAccount, setShowAccount] = useState(false)
+  const [page, setPage] = useState('games') // 'games' (list or a checklist) | 'stats' | 'account'
 
   // Going home (logo or "All games") always shows the game list
-  const goHome = () => { setSelectedGameId(null); setShowAccount(false) }
+  const goHome = () => { setSelectedGameId(null); setPage('games') }
+  const openGame = (gameId) => { setSelectedGameId(gameId); setPage('games') }
 
   // If a token was saved from last time, ask the server who it belongs to.
   useEffect(() => {
@@ -34,7 +36,7 @@ function App() {
     setToken(null)
     setUser(null)
     setSelectedGameId(null)
-    setShowAccount(false)
+    setPage('games')
   }, [])
 
   if (checkingLogin) {
@@ -55,9 +57,12 @@ function App() {
           <span>Zelda Item Tracker</span>
         </button>
         <div className="user">
+          <button className={page === 'stats' ? 'link nav-link active' : 'link nav-link'} onClick={() => setPage('stats')}>
+            Stats
+          </button>
           <button
-            className={showAccount ? 'user-pill active' : 'user-pill'}
-            onClick={() => setShowAccount(true)}
+            className={page === 'account' ? 'user-pill active' : 'user-pill'}
+            onClick={() => setPage('account')}
             title="Account settings"
           >
             {user.username}
@@ -66,8 +71,10 @@ function App() {
         </div>
       </header>
 
-      {showAccount ? (
+      {page === 'account' ? (
         <Account user={user} onBack={goHome} onAuthError={logOut} />
+      ) : page === 'stats' ? (
+        <Stats onOpenGame={openGame} onAuthError={logOut} />
       ) : selectedGameId === null ? (
         <GameList onSelect={setSelectedGameId} onAuthError={logOut} />
       ) : (

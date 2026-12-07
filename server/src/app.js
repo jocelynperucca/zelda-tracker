@@ -3,6 +3,7 @@ import { pool } from './db.js';
 import { authRouter } from './auth.js';
 import { gamesRouter } from './games.js';
 import { playthroughsRouter } from './playthroughs.js';
+import { statsRouter } from './stats.js';
 
 // The Express app, without starting it. index.js starts it on PORT;
 // the tests in server/test/ start it on a free port of their own.
@@ -24,3 +25,4 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/auth', authRouter);                 // register, login, me, change password, sign out others
 app.use('/api/games', gamesRouter);               // games, saves per game, checklist
 app.use('/api/playthroughs', playthroughsRouter); // rename/delete a save, collect/uncollect
+app.use('/api/stats', statsRouter);               // everything on the Stats page

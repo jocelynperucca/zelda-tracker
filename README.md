@@ -17,6 +17,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 - **Progress panel:** shows a counter for each item type (e.g. Heart Piece 12 / 45) plus an overall count.
 - **Search, Type filter and Hide collected:** find an item by name, hint or place, or show only one type.
 - **Show next item:** shows one card at a time with the next item you haven't collected in playthrough order. You can mark it with Got it, Undo or Skip for now.
+- **Stats page** (top bar): items collected, games at 100%, this week and your streak; progress per game with a save picker; totals for each item type across all games; an "Almost done" list of places with 1–2 items left (tap to jump there); recent checkmarks; and a 30-day activity chart (with a table version).
 - **Spoiler-free hints:** set hints to Show, Tap to reveal, or Off. When hints are hidden, search skips hint text so it can't give anything away. The setting is remembered on each device.
 - **Works on phones.** The layout switches to one column on narrow screens.
 
@@ -75,7 +76,7 @@ The phone only talks to the React dev server. Vite passes `/api` requests on to 
 | `npm run db:seed` | Build `db/seed.sql` from the CSVs and load it (keeps progress) |
 | `npm run dev` | Start the API and the React app together |
 | `npm run dev:phone` | Same as `dev`, but the React app is also reachable from other devices on your network |
-| `npm test` | Run the 31 API tests against a separate, temporary `zelda_test` database (your data is never touched) |
+| `npm test` | Run the 40 API tests against a separate, temporary `zelda_test` database (your data is never touched) |
 
 ## API
 
@@ -94,6 +95,7 @@ All routes except register and login need an `Authorization: Bearer <token>` hea
 | GET | `/api/games/:gameId/items?playthrough=ID` | The checklist for one save: locations in playthrough order, each item with `collected` true or false |
 | PATCH | `/api/playthroughs/:id` | Rename a save: `{ "name": "..." }` |
 | DELETE | `/api/playthroughs/:id` | Delete a save and its checklist |
+| GET | `/api/stats?playthroughs=ID,ID&tz=America/Denver` | Everything on the Stats page, for the picked save in each game (the most recent save for any game not listed); `tz` sets which days count as "today" |
 | POST | `/api/playthroughs/:id/items/:itemNo/collect` | Mark an item collected in that save (safe to repeat) |
 | DELETE | `/api/playthroughs/:id/items/:itemNo/collect` | Unmark it |
 

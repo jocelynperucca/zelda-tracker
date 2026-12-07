@@ -94,7 +94,19 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
   .brand { font-size: 0.95rem; gap: 8px; }
   .user-pill { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
-@media (max-width: 360px) { .user-pill { display: none; } }
+/* On narrow phones show just the Triforce, so the Stats link and the username
+   (the Account button) fit. The name stays readable to screen readers. */
+@media (max-width: 440px) {
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .user { gap: 2px; }
+}
 .user-pill {
   border: 1px solid var(--border-gold);
   border-radius: 999px;
@@ -146,6 +158,85 @@ button.primary:disabled { opacity: 0.6; cursor: default; }
 }
 .show-password:hover { background: var(--panel-raised); }
 .show-password:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ---------- stats page ---------- */
+button.nav-link { font-weight: 700; white-space: nowrap; }
+button.nav-link.active { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.stat-tile { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; }
+.stat-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.stat-value { font-family: var(--font-head); font-size: 2rem; font-weight: 700; color: var(--text); line-height: 1.15; }
+.stat-sub { font-size: 0.85rem; color: var(--muted); }
+
+.stats-heading { margin: 0 0 12px; }
+.stats-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.stats-game { display: grid; gap: 8px; padding: 16px 18px; }
+.stats-game-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+button.stats-game-title { padding: 0; font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--text); text-align: left; }
+button.stats-game-title:hover { color: var(--gold); }
+.stats-game .bar, .stats-card .bar { display: block; }
+.stats-save-pick select {
+  margin-left: 4px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
+.stats-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; align-items: start; }
+@media (max-width: 760px) { .stats-columns { grid-template-columns: minmax(0, 1fr); } }
+.stats-stack { display: grid; gap: 16px; }
+.stats-card { padding: 18px; }
+.stats-card h2 { margin: 0 0 14px; font-size: 1.05rem; }
+
+.almost-list, .recent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.almost-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+button.almost-place { padding: 0; text-align: left; color: var(--text); font-weight: 700; }
+button.almost-place:hover { color: var(--gold); }
+.almost-left { font-size: 0.8rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.almost-missing { grid-column: 1 / -1; }
+.recent-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
+.recent-list .dot { background: var(--tc); }
+.recent-name { font-weight: 600; color: var(--text); }
+.recent-list .small { grid-column: 2; }
+
+/* Activity chart: one series, thin bars with a 2px gap, rounded tops on a baseline */
+.activity-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.activity-head h2 { margin: 0; }
+.activity-tooltip { min-height: 1.5em; margin-bottom: 6px; font-size: 0.9rem; color: var(--text); }
+.activity-chart {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 140px;
+  padding-top: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.activity-max { position: absolute; top: 0; left: 0; }
+.activity-col { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: pointer; }
+.activity-col:hover, .activity-col.active { background: rgba(255, 255, 255, 0.04); }
+.activity-bar { display: block; width: 100%; min-height: 3px; background: var(--gold-dim); border-radius: 4px 4px 0 0; }
+.activity-col.active .activity-bar, .activity-col:hover .activity-bar { background: var(--gold); }
+.activity-axis { display: flex; justify-content: space-between; margin-top: 6px; }
+.activity-table { margin-top: 12px; font-size: 0.9rem; }
+.activity-table summary { cursor: pointer; color: var(--gold); }
+.activity-table table { margin-top: 8px; border-collapse: collapse; }
+.activity-table th, .activity-table td { padding: 4px 16px 4px 0; text-align: left; }
+.activity-table th { color: var(--muted); font-weight: 700; }
 
 /* ---------- account page ---------- */
 .account-card { max-width: 440px; padding: 24px; margin-top: 8px; }

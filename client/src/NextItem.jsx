@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import Triforce from './Triforce'
 import Hint from './Hint'
+import { typeClass } from './types'
 
-const typeClass = (type) => 'type-' + type.toLowerCase().replace(/[^a-z]+/g, '-')
 
 // "Show next item" mode: one card with the first item you haven't collected,
-// in playthrough order (locations come from the API already sorted by
-// location_no, then sort_order).
+// in playthrough order (the API already sorts locations by their sort_order,
+// then items by their sort_order within each location).
 function NextItem({ locations, onToggle, hintMode = 'show' }) {
   const [skipped, setSkipped] = useState([]) // itemNos skipped this session
   const [last, setLast] = useState(null) // the item just collected, for Undo
