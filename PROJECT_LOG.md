@@ -52,11 +52,26 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-11-29 | 3.5 | Presentation: database slides and rewording |
 | 2026-12-06 | 2.0 | Twilight Princess (188 items), OoT Gold Skulltulas, filter, search, mobile check |
 | 2026-12-06 | 1.0 | Peer-review features (saves, location order, spoiler-free hints), Majora's Mask |
-| **Total** | **16.5** | |
+| 2026-12-06 | 1.0 | Change password, Show/Hide password, setup guide |
+| **Total** | **17.5** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Change password, Show/Hide password and setup guide (1.0 hr)
+
+**What I did**
+- **Change password:** clicking your username opens a new Account page with current / new / confirm fields. The new route `POST /api/auth/change-password` checks the current password with bcrypt before saving the new hash, and refuses passwords under 8 characters or the same as the old one.
+- **Show / Hide password:** a small reusable `PasswordInput` component adds a Show / Hide button inside every password box (login, sign-up and the Account page).
+- **Documented how login works** in the README (peer review #6): bcrypt hashes, a JWT that lasts 7 days, stored in `localStorage` and sent as a Bearer header, plus the tradeoff against an `httpOnly` cookie.
+- **Setup guide (`SETUP.md`):** step-by-step setup for someone cloning the repo, with getting updates, phone testing and a troubleshooting table. I tested it on a fresh clone from GitHub: install, settings file, a fresh database, and the API all worked.
+- **Tested** with 7 API checks and 12 browser checks (wrong current password, mismatched confirm, the old password stops working, the new one logs in).
+
+**What I learned / decided**
+- **Status codes affect the UI.** A wrong current password returns **403**, not 401, because the frontend treats any 401 as "your login expired" and logs you out, and a typo shouldn't do that.
+- **Stateless tokens have a cost.** Changing the password doesn't sign out other devices: their JWTs stay valid until they expire. Fixing it would mean storing a "password changed at" time and rejecting older tokens.
+- **Show/Hide buttons need `type="button"`.** Inside a form a plain `<button>` defaults to submit, so clicking Show would have tried to log in.
 
 ### 2026-12-06 — Peer-review features and Majora's Mask (1.0 hr)
 

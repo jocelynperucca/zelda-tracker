@@ -31,6 +31,8 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 
 ## Running it locally
 
+> **First time?** Follow the step-by-step **[Setup Guide](SETUP.md)**. It covers installing the tools, creating the settings file, testing on your phone, getting updates, and troubleshooting. The commands below are the short version.
+
 **You need:** [Node.js](https://nodejs.org/) 20.6 or newer and [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running).
 
 ```bash
