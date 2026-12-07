@@ -55,11 +55,32 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 1.0 | Change password, Show/Hide password, setup guide |
 | 2026-12-06 | 2.0 | Sign out everywhere, automated tests, Stats pages, The Wind Waker |
 | 2026-12-06 | 1.0 | Skyward Sword, second sources for every item, clearer hints |
-| **Total** | **20.5** | |
+| 2026-12-06 | 1.5 | Check all / Uncheck all per location with Undo, item type icons |
+| **Total** | **22.0** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Check all per location and item type icons (1.5 hr)
+
+**What I did**
+- **Check all / Uncheck all:** each location on the checklist has a **Check all (N left)** button, which becomes **Uncheck all** once the location is done. It follows the Type filter, so with "Heart Piece" selected it only ticks the Heart Pieces.
+- **Undo:** after a bulk change, a message like "Checked 7 items in Ordon Village" pops up with an **Undo** button for 7 seconds.
+- **New API route** `PUT /api/playthroughs/:id/items` with `{ itemNos, collected }`:
+  - saves the whole batch in one query (`unnest` for inserts, `= ANY` for deletes)
+  - returns `changed`, only the items whose state actually changed
+  - all-or-nothing: if any item isn't in that save's game, nothing is changed (404)
+- **Item type icons:** a new `TypeIcon` component draws 17 small SVG icons, one per type (heart, quarter heart, bottle, music note, shield, mask, spider and so on), in the type's color. They appear on item tags, in the Progress panel, on the Stats page and on the Show next item card. On phones the tag shrinks to just the icon so item names have more room.
+- **Tested:** 4 new API tests (46 in total, all passing) and 11 browser checks, including that Undo returns Ordon Village from 8/8 to exactly 1/8 and that phone tags show only the icon with no sideways scrolling.
+
+**What I learned / decided**
+- **Undo should reverse what happened, not guess.** Because the API returns only the items that changed, Undo unticks those and leaves alone anything that was already ticked before.
+- **Update the screen first, then save.** The checklist changes right away and goes back if the save fails, so the button feels instant.
+- **Icons shouldn't be the only label.** On desktop the type name is written beside each icon. On phones the name is hidden visually but still read by screen readers, and the icons themselves are `aria-hidden`.
+
+**Next steps**
+- Final report and Collaboration PDF (due Dec 10).
 
 ### 2026-12-06 — Skyward Sword, full verification and clearer hints (1.0 hr)
 
