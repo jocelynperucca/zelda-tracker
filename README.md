@@ -8,6 +8,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 | Majora's Mask (N64, 2000) | 126 | 28 | Heart Pieces and Containers, Bottles, Songs, 24 Masks, Quest Items, Equipment, Upgrades, Inventory Items |
 | The Wind Waker (GameCube, 2002) | 152 | 52 | Heart Pieces and Containers, Bottles, Songs, 8 Triforce Shards, 41 Treasure Charts + 8 Triforce Charts, Pearls, Equipment, Upgrades, Inventory Items |
 | Twilight Princess (GameCube/Wii, 2006) | 188 | 29 | Heart Pieces and Containers, Bottles, Hidden Skills, Quest Items, Equipment, Upgrades, Inventory Items, 60 Poe Souls, 24 Golden Bugs |
+| Skyward Sword (Wii, 2011) | 132 | 22 | Heart Pieces and Containers, Bottles, Songs, 27 Goddess Cubes, 80 Gratitude Crystals (12 quests + 15 loose), Tablets, Triforce pieces, Equipment, Upgrades, Inventory Items |
 
 ## Features
 
@@ -121,7 +122,7 @@ location,type,name,hint,verified
 
 `db/generate-seed.js` turns the CSVs into `db/seed.sql`, and new games are added in its `GAMES` list. The `verified` column records whether a row was checked against at least two sources.
 
-Sources: [Zeldapedia](https://zelda.fandom.com/) (through its API), [Zelda Central](https://zeldacentral.com/), [Thonky](https://www.thonky.com/) and [Almar's Guides](https://almarsguides.com/). Every game follows its original release (OoT and MM on N64, The Wind Waker on GameCube, TP on GameCube/Wii), not later remakes. I checked each site's `robots.txt` before any automated access and skipped sites that block it.
+Sources: [Zeldapedia](https://zelda.fandom.com/) (through its API), [Zelda Central](https://zeldacentral.com/), [Thonky](https://www.thonky.com/) and [Almar's Guides](https://almarsguides.com/). Every game follows its original release (OoT and MM on N64, The Wind Waker on GameCube, TP on GameCube/Wii, Skyward Sword on Wii), not later remakes. I checked each site's `robots.txt` before any automated access and skipped sites that block it.
 
 ## Project structure
 

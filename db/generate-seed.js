@@ -22,13 +22,14 @@ const GAMES = [
   // New games go at the END: a game's id is its position here, and saves point at that id.
   { title: "Majora's Mask", shortName: 'MM', year: 2000, console: 'Nintendo 64', csv: 'db/data/mm.csv' },
   { title: 'The Wind Waker', shortName: 'TWW', year: 2002, console: 'GameCube', csv: 'db/data/tww.csv' },
+  { title: 'Skyward Sword', shortName: 'SS', year: 2011, console: 'Wii', csv: 'db/data/ss.csv' },
 ];
 
 // New types go at the END so existing type ids don't change.
 const ITEM_TYPES = [
   'Heart Piece', 'Heart Container', 'Bottle', 'Song',
   'Quest Item', 'Inventory Item', 'Equipment', 'Upgrade',
-  'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula', 'Mask', 'Treasure Chart', 'Triforce Shard',
+  'Hidden Skill', 'Poe Soul', 'Golden Bug', 'Gold Skulltula', 'Mask', 'Treasure Chart', 'Triforce Shard', 'Goddess Cube', 'Gratitude Crystal',
 ];
 
 const sql = (v) => (v === null || v === '' ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`);

@@ -6,7 +6,7 @@ import { useServer, call, newUser, pool } from './helpers.js';
 useServer();
 
 const csvRows = (file) => readFileSync(`db/data/${file}`, 'utf8').trim().split(/\r?\n/).length - 1;
-const ALL_ITEMS = csvRows('oot.csv') + csvRows('mm.csv') + csvRows('tww.csv') + csvRows('tp.csv');
+const ALL_ITEMS = csvRows('oot.csv') + csvRows('mm.csv') + csvRows('tww.csv') + csvRows('tp.csv') + csvRows('ss.csv');
 
 let token, tp, main, rando;
 before(async () => {

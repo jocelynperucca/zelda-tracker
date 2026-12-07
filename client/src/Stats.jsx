@@ -86,7 +86,10 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
 
       {/* ---- All games, or just one ---- */}
       <div className="mode-toggle stats-tabs" role="group" aria-label="Show stats for">
-        <button className={!game ? 'active' : ''} aria-pressed={!game} onClick={() => setGame(null)}>All games</button>
+        <button className={!game ? 'active' : ''} aria-pressed={!game} onClick={() => setGame(null)}>
+          <span className="tab-long">All games</span>
+          <span className="tab-short" aria-hidden="true">All</span>
+        </button>
         {tabs.map((g) => (
           <button key={g.id} className={game === g.id ? 'active' : ''} aria-pressed={game === g.id} onClick={() => setGame(g.id)}>
             <span className="tab-long">{g.title}</span>

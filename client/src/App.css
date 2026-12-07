@@ -171,6 +171,7 @@ button.nav-link.active { color: var(--text); text-decoration: underline; text-un
 @media (max-width: 640px) {
   .stats-tabs .tab-long { display: none; }
   .stats-tabs .tab-short { display: inline; }
+  .stats-tabs button { padding: 7px 10px; }
 }
 .stats-games.one { grid-template-columns: minmax(0, 1fr); }
 
@@ -450,6 +451,8 @@ button.user-pill.active { border-color: var(--gold); color: var(--text); }
 .type-mask { --tc: var(--t-mask); }
 .type-treasure-chart { --tc: var(--t-treasure-chart); }
 .type-triforce-shard { --tc: var(--t-triforce-shard); }
+.type-goddess-cube { --tc: var(--t-goddess-cube); }
+.type-gratitude-crystal { --tc: var(--t-gratitude-crystal); }
 
 /* ---------- view toggle ---------- */
 .mode-toggle {

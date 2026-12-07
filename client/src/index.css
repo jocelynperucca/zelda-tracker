@@ -35,6 +35,8 @@
   --t-mask: #ff9f80;
   --t-treasure-chart: #4fc1b0;
   --t-triforce-shard: #ffd75e;
+  --t-goddess-cube: #8fd3ff;
+  --t-gratitude-crystal: #ff8fb3;
 
   color-scheme: dark;
   font-family: var(--font-body);
