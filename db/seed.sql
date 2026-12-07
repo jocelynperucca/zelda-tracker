@@ -793,7 +793,7 @@ INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_orde
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 85, 17, 4, 'Wind God''s Aria', 'Read the stone tablet inside the cave of Gale Isle', 1);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 86, 17, 15, 'Triforce Shard 2', 'Get Triforce Chart 2 at the Private Oasis and have Tingle decipher it; salvage the shard near Gale Isle', 2);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 87, 18, 6, 'Hookshot', 'Defeat the Wizzrobe mini-boss', 1);
-INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 88, 18, 14, 'Treasure Chart 5', 'Third-to-last room before Molgera on the basement floor; defeat every enemy including hidden ones. Leads to a Piece of Heart at Thorned Fairy Island', 2);
+INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 88, 18, 14, 'Treasure Chart 5', 'In the basement room with the Hookshot stone heads before Molgera: pull the heads down and defeat every enemy including the hidden ones. Leads to a Piece of Heart at Thorned Fairy Island', 2);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 89, 18, 14, 'Treasure Chart 35', 'Bottom floor in the room opposite the Wizzrobe; break the five weak spots in the floor. Leads to a Silver Rupee at Islet of Steel', 3);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 90, 18, 2, 'Heart Container - Molgera', 'Defeat Molgera', 4);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 91, 19, 1, 'Heart Piece - Angular Block Puzzle', 'Push the blocks to make steps up the larger isle and reach the chest at the top', 1);
@@ -856,7 +856,7 @@ INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_orde
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 148, 49, 14, 'Treasure Chart 13', 'Destroy all the warships and cannons then climb the reef and glide in with the Deku Leaf; leads to the Secret Cave Chart', 2);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 149, 49, 15, 'Triforce Shard 8', 'Get Triforce Chart 8 at Overlook Island and have Tingle decipher it; salvage the shard near Two-Eye Reef', 3);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 150, 50, 8, 'Quiver Upgrade - Western Fairy Island', 'Hit the stake with the Skull Hammer to put out the fire and visit the Great Fairy', 1);
-INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 151, 51, 14, 'Treasure Chart 34', 'A present from the Salvage Corp. team; leads to a Silver Rupee at Eastern Triangle Island', 1);
+INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 151, 51, 14, 'Treasure Chart 34', 'A present from the Salvage Corp. divers; their boat is near Pawprint Isle / Eastern Triangle Island / Western Fairy Island. Leads to a Silver Rupee at Eastern Triangle Island', 1);
 INSERT INTO items (game_id, item_no, location_no, type_id, name, hint, sort_order) VALUES (4, 152, 52, 6, 'Light Arrow', 'Solve the illusion room and defeat Phantom Ganon again', 1);
 
 -- Skyward Sword

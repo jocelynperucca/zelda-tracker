@@ -13,7 +13,7 @@ Forsaken Fortress,Heart Piece,Heart Piece - Jail Cell,Get caught and thrown in t
 Forsaken Fortress,Inventory Item,Skull Hammer,Defeat Phantom Ganon on your second visit to the Forsaken Fortress,yes
 Forsaken Fortress,Heart Container,Heart Container - Helmaroc King,Defeat the Helmaroc King,yes
 Windfall Island,Inventory Item,Sail,Buy it from Zunari for 80 rupees,yes
-Windfall Island,Inventory Item,Spoils Bag,Complete Niko's rope-swinging challenge on Tetra's ship,yes
+Windfall Island,Inventory Item,Spoils Bag,Complete Niko's rope-swinging challenge on Tetra's ship,no
 Windfall Island,Inventory Item,Bombs,Complete Niko's second rope-swinging challenge on Tetra's ship,yes
 Windfall Island,Inventory Item,Picto Box,At the end of the crawlspace maze in Tingle's jail cell,yes
 Windfall Island,Inventory Item,Bait Bag,Buy it from Beedle's shop boat for 20 rupees (his boats are around the Great Sea),yes
@@ -86,7 +86,7 @@ Earth Temple,Heart Container,Heart Container - Jalhalla,Defeat Jalhalla,yes
 Gale Isle,Song,Wind God's Aria,Read the stone tablet inside the cave of Gale Isle,yes
 Gale Isle,Triforce Shard,Triforce Shard 2,Get Triforce Chart 2 at the Private Oasis and have Tingle decipher it; salvage the shard near Gale Isle,yes
 Wind Temple,Inventory Item,Hookshot,Defeat the Wizzrobe mini-boss,yes
-Wind Temple,Treasure Chart,Treasure Chart 5,Third-to-last room before Molgera on the basement floor; defeat every enemy including hidden ones. Leads to a Piece of Heart at Thorned Fairy Island,yes
+Wind Temple,Treasure Chart,Treasure Chart 5,In the basement room with the Hookshot stone heads before Molgera: pull the heads down and defeat every enemy including the hidden ones. Leads to a Piece of Heart at Thorned Fairy Island,yes
 Wind Temple,Treasure Chart,Treasure Chart 35,Bottom floor in the room opposite the Wizzrobe; break the five weak spots in the floor. Leads to a Silver Rupee at Islet of Steel,yes
 Wind Temple,Heart Container,Heart Container - Molgera,Defeat Molgera,yes
 Angular Isles,Heart Piece,Heart Piece - Angular Block Puzzle,Push the blocks to make steps up the larger isle and reach the chest at the top,yes
@@ -149,5 +149,5 @@ Two-Eye Reef,Upgrade,Magic Meter Upgrade,Defeat the Big Octo at Two-Eye Reef to 
 Two-Eye Reef,Treasure Chart,Treasure Chart 13,Destroy all the warships and cannons then climb the reef and glide in with the Deku Leaf; leads to the Secret Cave Chart,yes
 Two-Eye Reef,Triforce Shard,Triforce Shard 8,Get Triforce Chart 8 at Overlook Island and have Tingle decipher it; salvage the shard near Two-Eye Reef,yes
 Western Fairy Island,Upgrade,Quiver Upgrade - Western Fairy Island,Hit the stake with the Skull Hammer to put out the fire and visit the Great Fairy,yes
-Great Sea,Treasure Chart,Treasure Chart 34,A present from the Salvage Corp. team; leads to a Silver Rupee at Eastern Triangle Island,yes
+Great Sea,Treasure Chart,Treasure Chart 34,A present from the Salvage Corp. divers; their boat is near Pawprint Isle / Eastern Triangle Island / Western Fairy Island. Leads to a Silver Rupee at Eastern Triangle Island,yes
 Ganon's Tower,Inventory Item,Light Arrow,Solve the illusion room and defeat Phantom Ganon again,yes
