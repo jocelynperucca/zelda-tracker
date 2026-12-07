@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import { typeRank, typeClass } from './types'
 import { writeSave, readStatsPicks, writeStatsPicks } from './savePrefs'
@@ -34,6 +34,25 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
       .catch((err) => (err.status === 401 ? onAuthError() : setError(err.message)))
   }, [picks, game, onAuthError])
   useEffect(load, [load])
+
+  // On wide screens the right column (Almost done + Recently collected) ends where the
+  // By type panel ends; Recently collected takes the leftover space and scrolls if needed.
+  const typeCard = useRef(null)
+  const [typeHeight, setTypeHeight] = useState(null)
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 761px)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 761px)')
+    const onChange = () => setWide(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+  useEffect(() => {
+    const el = typeCard.current
+    if (!el) return
+    const observer = new ResizeObserver(() => setTypeHeight(el.offsetHeight))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [stats])
 
   // Every game for the tabs, even when the page opens on a single game
   useEffect(() => {
@@ -138,7 +157,7 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
 
       <div className="stats-columns">
         {/* ---- By type, across all games ---- */}
-        <div className="panel stats-card">
+        <div className="panel stats-card" ref={typeCard}>
           <h2>{one ? 'By type' : 'By type, all games'}</h2>
           {[...byType]
             .sort((a, b) => typeRank(a.type) - typeRank(b.type))
@@ -153,7 +172,7 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
             ))}
         </div>
 
-        <div className="stats-stack">
+        <div className="stats-stack" style={wide && typeHeight ? { height: typeHeight } : undefined}>
           {/* ---- Almost done ---- */}
           <div className="panel stats-card">
             <h2>Almost done</h2>
@@ -177,12 +196,12 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
           </div>
 
           {/* ---- Recently collected ---- */}
-          <div className="panel stats-card">
+          <div className="panel stats-card recent-card">
             <h2>Recently collected</h2>
             {recent.length === 0 ? (
               <p className="muted small">Nothing yet.</p>
             ) : (
-              <ul className="recent-list">
+              <ul className="recent-list" tabIndex={0} aria-label="Recently collected items">
                 {recent.map((r, i) => (
                   <li key={i}>
                     <span className={`dot ${typeClass(r.type)}`} aria-hidden="true" />

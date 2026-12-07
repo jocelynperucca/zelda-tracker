@@ -209,7 +209,24 @@ button.stats-game-title:hover { color: var(--gold); }
 
 .stats-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; align-items: start; }
 @media (max-width: 760px) { .stats-columns { grid-template-columns: minmax(0, 1fr); } }
-.stats-stack { display: grid; gap: 16px; }
+/* Right column: Almost done keeps its size; Recently collected fills the rest.
+   min-height: min-content lets the column grow past the By type panel only
+   when its contents (with the recent card at its minimum) truly need it. */
+.stats-stack { display: flex; flex-direction: column; gap: 16px; min-height: min-content; }
+.stats-stack > .panel { flex: 0 0 auto; }
+@media (min-width: 761px) { /* side-by-side columns only; on phones every card shows in full */
+  .stats-stack > .recent-card { flex: 1 1 auto; min-height: 220px; display: flex; flex-direction: column; }
+  .recent-card .recent-list {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 6px 28px 0; /* bottom padding lets the last item scroll clear of the fade */
+    /* soft fade at the bottom hints that the list scrolls */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  }
+}
+.recent-card .recent-list:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .stats-card { padding: 18px; }
 .stats-card h2 { margin: 0 0 14px; font-size: 1.05rem; }
 
