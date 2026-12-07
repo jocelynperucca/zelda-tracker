@@ -8,9 +8,11 @@
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
     "db:schema": "docker exec -i zelda-tracker-db psql -U zelda -d zelda_tracker -f - < db/schema.sql",
     "db:migrate": "node db/migrate.js",
-    "db:seed": "node db/generate-seed.js && docker exec -i zelda-tracker-db psql -U zelda -d zelda_tracker -q -v ON_ERROR_STOP=1 -f - < db/seed.sql"
+    "db:seed": "node db/generate-seed.js && docker exec -i zelda-tracker-db psql -U zelda -d zelda_tracker -q -v ON_ERROR_STOP=1 -f - < db/seed.sql",
+    "test": "node scripts/test.js"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"
-  }
+  },
+  "type": "module"
 }

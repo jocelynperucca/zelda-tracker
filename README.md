@@ -10,7 +10,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 
 ## Features
 
-- **Accounts:** register and log in. Each user's progress is separate. Every password box has a Show / Hide button, and the Account page (click your username) lets you change your password.
+- **Accounts:** register and log in. Each user's progress is separate. Every password box has a Show / Hide button, and the Account page (click your username) lets you change your password or sign out your other devices.
 - **Saves:** keep several playthroughs of the same game (e.g. "Main" and "Randomizer"), each with its own checklist. You can create, rename, switch and delete them.
 - **Game list:** shows a progress ring for each game, based on your most recently played save.
 - **Checklist:** items are grouped by location in playthrough order. Each item has a hint for where to find it.
@@ -75,6 +75,7 @@ The phone only talks to the React dev server. Vite passes `/api` requests on to 
 | `npm run db:seed` | Build `db/seed.sql` from the CSVs and load it (keeps progress) |
 | `npm run dev` | Start the API and the React app together |
 | `npm run dev:phone` | Same as `dev`, but the React app is also reachable from other devices on your network |
+| `npm test` | Run the 31 API tests against a separate, temporary `zelda_test` database (your data is never touched) |
 
 ## API
 
@@ -85,7 +86,8 @@ All routes except register and login need an `Authorization: Bearer <token>` hea
 | POST | `/api/auth/register` | Create an account, returns a token |
 | POST | `/api/auth/login` | Log in with username or email, returns a token |
 | GET | `/api/auth/me` | The logged-in user |
-| POST | `/api/auth/change-password` | `{ "currentPassword", "newPassword" }`. The current password must be right (wrong one: 403); the new one needs 8+ characters |
+| POST | `/api/auth/change-password` | `{ "currentPassword", "newPassword" }`. The current password must be right (wrong one: 403); the new one needs 8+ characters. Signs out your other devices and returns a fresh token for this one |
+| POST | `/api/auth/sign-out-others` | Sign out every other device; returns a fresh token for this one |
 | GET | `/api/games` | Every game with `collected / total` for your most recent save, and how many saves you have |
 | GET | `/api/games/:gameId/playthroughs` | Your saves for a game, each with its collected count (makes "Main" the first time) |
 | POST | `/api/games/:gameId/playthroughs` | Start a new save: `{ "name": "Randomizer" }` |
@@ -100,7 +102,7 @@ All routes except register and login need an `Authorization: Bearer <token>` hea
 - **Passwords** are stored only as bcrypt hashes (cost 10), never as plain text. A wrong username and a wrong password get the same error, so the login form doesn't reveal which usernames exist.
 - **Logging in** returns a JWT signed with `JWT_SECRET`. It holds the user's id and name and **expires after 7 days**.
 - **Where it's kept:** the React app stores the token in the browser's `localStorage` and sends it as `Authorization: Bearer <token>` on every request. Logging out deletes it. This is simple and works on phones, but any script running on the page could read it. An `httpOnly` cookie would hide it from scripts, at the cost of needing CSRF protection.
-- **Known limitation:** tokens are stateless, so changing your password doesn't sign out other devices that already have a token; they stay logged in until it expires. Fixing that would mean storing a "password changed at" time and rejecting older tokens.
+- **Signing out everywhere:** tokens are stateless, so on their own they stay valid until they expire. Each user therefore has a `tokens_valid_after` time, and every request checks it with one primary-key lookup: a token issued before that time is rejected. Changing your password, or pressing **Sign out other devices**, moves it to now and gives the current device a fresh token. Both times come from the API server's clock, so a different clock on the database server can't affect it. The check is per second.
 
 ## Database
 

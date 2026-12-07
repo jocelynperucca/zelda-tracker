@@ -132,6 +132,16 @@ School and public Wi-Fi often block devices from reaching each other. If the pag
 | `No such container: zelda-tracker-db` | Run `npm run db` first, to start the database. |
 | Forgot your password | No email reset yet. Make a new account, or ask whoever runs the database to reset it. |
 
+## Running the tests
+
+With the database container running (`npm run db`):
+
+```bash
+npm test
+```
+
+This builds a separate `zelda_test` database, loads the schema and all three games, runs the API tests in `server/test/`, and deletes `zelda_test` again. It takes about 15 seconds and never touches your real accounts or progress. You should see `pass 31` and `fail 0` at the end.
+
 ## Starting over
 
 To delete everything (all accounts, saves and the database itself) and start fresh:

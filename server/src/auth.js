@@ -15,19 +15,49 @@ function makeToken(user) {
   });
 }
 
+// "Sign out everywhere": move the user's cut-off to now, so every token issued
+// before this second stops working. The time comes from Node's clock, the same
+// clock that stamps tokens (iat), so the comparison can't be thrown off by the
+// database server's clock being a little different.
+async function signOutEverywhere(userId) {
+  const now = Math.floor(Date.now() / 1000);
+  await pool.query(
+    "UPDATE users SET tokens_valid_after = to_timestamp($1) AT TIME ZONE 'UTC' WHERE id = $2",
+    [now, userId]
+  );
+}
+
 // Middleware: put this in front of any route that needs a logged-in user.
 // The frontend sends the token in a header:  Authorization: Bearer <token>
-export function requireAuth(req, res, next) {
+export async function requireAuth(req, res, next) {
   const header = req.get('Authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) return res.status(401).json({ message: 'Please log in' });
 
+  let payload;
   try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    payload = jwt.verify(token, process.env.JWT_SECRET); // checks the signature and the 7-day expiry
+  } catch {
+    return res.status(401).json({ message: 'Your session has expired. Please log in again.' });
+  }
+
+  try {
+    // One primary-key lookup per request: is the account still there, and was
+    // this token issued before the user last signed out everywhere?
+    const result = await pool.query(
+      "SELECT EXTRACT(EPOCH FROM tokens_valid_after AT TIME ZONE 'UTC')::bigint AS cutoff FROM users WHERE id = $1",
+      [payload.userId]
+    );
+    const user = result.rows[0];
+    if (!user) return res.status(401).json({ message: 'Account not found' });
+    if (user.cutoff !== null && payload.iat < Number(user.cutoff)) {
+      return res.status(401).json({ message: 'You were signed out. Please log in again.' });
+    }
     req.user = { id: payload.userId, username: payload.username };
     next();
-  } catch {
-    res.status(401).json({ message: 'Your session has expired. Please log in again.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not check login' });
   }
 }
 
@@ -115,10 +145,25 @@ authRouter.post('/change-password', requireAuth, async (req, res) => {
 
     const passwordHash = await bcrypt.hash(newPassword, 10);
     await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [passwordHash, req.user.id]);
-    res.json({ message: 'Password changed' });
+
+    // Sign out every other device, then give THIS device a fresh token so it stays logged in
+    await signOutEverywhere(req.user.id);
+    res.json({ message: 'Password changed', token: makeToken({ id: req.user.id, username: req.user.username }) });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Could not change the password' });
+  }
+});
+
+// POST /api/auth/sign-out-others — sign out every other device (e.g. a
+// phone you lost or a shared computer). This device gets a fresh token.
+authRouter.post('/sign-out-others', requireAuth, async (req, res) => {
+  try {
+    await signOutEverywhere(req.user.id);
+    res.json({ message: 'Signed out of all other devices', token: makeToken({ id: req.user.id, username: req.user.username }) });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not sign out other devices' });
   }
 });
 

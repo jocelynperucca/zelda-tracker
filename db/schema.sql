@@ -16,7 +16,8 @@ CREATE TABLE users (
   username     VARCHAR(50) NOT NULL UNIQUE,
   email        VARCHAR(255) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  tokens_valid_after TIMESTAMP   -- login tokens issued before this are rejected ("sign out everywhere")
 );
 
 DROP TABLE IF EXISTS item_types CASCADE;
@@ -103,4 +104,5 @@ CREATE TABLE schema_migrations (
 );
 INSERT INTO schema_migrations (name) VALUES
   ('001_location_sort_order.sql'),
-  ('002_playthroughs.sql');
+  ('002_playthroughs.sql'),
+  ('003_tokens_valid_after.sql');

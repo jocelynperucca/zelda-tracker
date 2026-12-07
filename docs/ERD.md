@@ -18,6 +18,7 @@ erDiagram
         varchar username UK
         varchar email UK
         varchar password_hash
+        timestamp tokens_valid_after "sign out everywhere"
         timestamp created_at
     }
     games {
@@ -72,7 +73,7 @@ erDiagram
 
 | Table | Primary key | What it stores |
 |-------|-------------|----------------|
-| **users** | `id` | People using the tracker. `username` and `email` are unique. Passwords are stored only as a bcrypt hash. |
+| **users** | `id` | People using the tracker. `username` and `email` are unique. Passwords are stored only as a bcrypt hash. `tokens_valid_after` makes the API reject login tokens issued before it (sign out everywhere). |
 | **games** | `id` | Each Zelda game. `title` is unique. |
 | **locations** | `(game_id, location_no)` | Regions and dungeons where items are found, numbered separately in each game. `sort_order` sets the playthrough order. |
 | **item_types** | `id` | Item categories (Heart Piece, Poe Soul, Gold Skulltula…), shared by every game. |
@@ -110,7 +111,7 @@ Saves and items have a **many-to-many** relationship: one save collects many ite
 
 ## Changing the schema
 
-Changes to a live database go in `db/migrations/` as numbered SQL files, and `npm run db:migrate` applies each one once, inside a transaction. `001_location_sort_order.sql` and `002_playthroughs.sql` made the two changes above without losing any accounts or progress. In `002`, everyone's existing checklist became a save called "Main". `db/schema.sql` always matches the current design for fresh installs.
+Changes to a live database go in `db/migrations/` as numbered SQL files, and `npm run db:migrate` applies each one once, inside a transaction. `001_location_sort_order.sql` and `002_playthroughs.sql` made the two changes above without losing any accounts or progress; in `002`, everyone's existing checklist became a save called "Main". `003_tokens_valid_after.sql` added the column behind "sign out everywhere". `db/schema.sql` always matches the current design for fresh installs.
 
 ## How the features use the design
 
