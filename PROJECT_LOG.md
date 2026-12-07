@@ -56,11 +56,37 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 2.0 | Sign out everywhere, automated tests, Stats pages, The Wind Waker |
 | 2026-12-06 | 1.0 | Skyward Sword, second sources for every item, clearer hints |
 | 2026-12-06 | 1.5 | Check all / Uncheck all per location with Undo, item type icons |
-| **Total** | **22.0** | |
+| 2026-12-06 | 2.0 | Breath of the Wild (167 items): shrines, towers, Divine Beasts, memories |
+| **Total** | **24.0** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-06 — Breath of the Wild (2.0 hr)
+
+**What I did**
+- **Game #6: Breath of the Wild (Switch/Wii U), 167 items** in 16 sections: the 15 tower regions plus Captured Memories.
+  - **All 120 base-game shrines**, each hint starting with the trial name. For hidden shrines the hint says what reveals it (Kass's songs, the Blood Moon platform, snowballs into stone doors, and so on).
+  - **15 Sheikah Towers**, with how to reach and climb each one
+  - **4 Divine Beasts**: a Heart Container and the Champion ability for each
+  - **18 Captured Memories** in album order
+  - **Key items**: Sheikah Slate, Paraglider, Camera Rune, Champion's Tunic, Master Sword, Hylian Shield
+- **Four new item types** (Shrine, Sheikah Tower, Champion Ability, Memory), each with its own color and icon.
+- **Two sources for everything:**
+  - Zelda Central and Zeldapedia agree on all 120 shrine names, trial names and locations. For 27 shrines the two sites described the place in different words, so I read both descriptions to confirm they mean the same spot.
+  - Thonky's list agrees with Zelda Central on the tower region of all 120 shrines.
+  - Each tower, memory, Divine Beast and key item is backed by at least two of the three sites.
+- **Tested:** 46 API tests pass (updated for six games), and 8 browser checks on desktop and phone. Re-seeding kept all 56 saved checkmarks.
+
+**What I learned / decided**
+- **Scope is a design decision.** BotW has about 900 Korok Seeds, and no hint for each one could be checked against two sources in the time I had. I tracked the shrines, towers, beasts and memories instead, and the README says what's left out (Korok Seeds, DLC shrines, armor).
+- **Check a brand-new game's sources first.** I first looked at the Switch 2 Ocarina of Time remake, but at a month old only unfamiliar guide sites covered it, and they disagreed. BotW has years of reliable coverage.
+- **Only include facts both sources agree on.** The sites disagreed on some chest contents, so I left treasure out of the hints. They aren't something the checklist tracks anyway.
+- **Pick colors next to the types they'll appear with.** My first tower color was almost the same orange as Equipment, which also appears in BotW, so I changed it to Sheikah teal.
+
+**Next steps**
+- Final report and Collaboration PDF (due Dec 10).
 
 ### 2026-12-06 — Check all per location and item type icons (1.5 hr)
 
