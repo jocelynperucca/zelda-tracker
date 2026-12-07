@@ -94,3 +94,48 @@ async function setCollected(req, res, collected) {
 }
 playthroughsRouter.post('/:id/items/:itemNo/collect', (req, res) => setCollected(req, res, true));
 playthroughsRouter.delete('/:id/items/:itemNo/collect', (req, res) => setCollected(req, res, false));
+
+// PUT /api/playthroughs/:id/items  { itemNos: [1, 2, 3], collected: true }
+// Check (or uncheck) several items at once, e.g. a whole location. Each change is one
+// SQL statement, so it all happens or none of it does. Returns only the item numbers
+// that actually changed, which is exactly what "Undo" needs to put back.
+playthroughsRouter.put('/:id/items', async (req, res) => {
+  const id = toInt(req.params.id);
+  const { itemNos, collected } = req.body ?? {};
+  if (id === null) return res.status(400).json({ message: 'Invalid save' });
+  if (typeof collected !== 'boolean') return res.status(400).json({ message: 'collected must be true or false' });
+  if (!Array.isArray(itemNos) || itemNos.length === 0 || itemNos.length > 500 || !itemNos.every((n) => Number.isInteger(n) && n > 0)) {
+    return res.status(400).json({ message: 'itemNos must be a list of 1 to 500 item numbers' });
+  }
+
+  try {
+    const playthrough = await findPlaythrough(id, req.user.id);
+    if (!playthrough) return res.status(404).json({ message: 'Save not found' });
+
+    // Every number must be a real item in THIS save's game
+    const known = await pool.query(
+      'SELECT COUNT(*)::int AS n FROM items WHERE game_id = $1 AND item_no = ANY($2::int[])',
+      [playthrough.game_id, itemNos]
+    );
+    if (known.rows[0].n !== new Set(itemNos).size) return res.status(404).json({ message: 'Item not found' });
+
+    const result = collected
+      ? await pool.query(
+          // insert only the ones not already collected; RETURNING lists what was added
+          `INSERT INTO user_items (playthrough_id, game_id, item_no)
+           SELECT $1, $2, item_no FROM unnest($3::int[]) AS item_no
+           ON CONFLICT DO NOTHING
+           RETURNING item_no`,
+          [id, playthrough.game_id, itemNos]
+        )
+      : await pool.query(
+          'DELETE FROM user_items WHERE playthrough_id = $1 AND item_no = ANY($2::int[]) RETURNING item_no',
+          [id, itemNos]
+        );
+    await pool.query('UPDATE playthroughs SET last_played_at = NOW() WHERE id = $1', [id]);
+    res.json({ playthroughId: id, collected, changed: result.rows.map((r) => r.item_no).sort((a, b) => a - b) });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not save' });
+  }
+});

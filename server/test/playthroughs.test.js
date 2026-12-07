@@ -87,6 +87,34 @@ describe('saves (playthroughs)', () => {
   });
 });
 
+describe('checking several items at once (PUT /playthroughs/:id/items)', () => {
+  it('checks a list of items and returns only the ones that changed', async () => {
+    // item 1 is already collected in main
+    const r = await call('PUT', `/playthroughs/${main}/items`, { token: alice, body: { itemNos: [1, 10, 11, 12], collected: true } });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.body.changed, [10, 11, 12]);
+    assert.deepEqual(await collectedIn(tpId, main), [1, 10, 11, 12]);
+  });
+
+  it('undo: unchecking exactly the changed items restores the earlier state', async () => {
+    const r = await call('PUT', `/playthroughs/${main}/items`, { token: alice, body: { itemNos: [10, 11, 12], collected: false } });
+    assert.deepEqual(r.body.changed, [10, 11, 12]);
+    assert.deepEqual(await collectedIn(tpId, main), [1]);
+  });
+
+  it('changes nothing if any item number is not in this game', async () => {
+    const r = await call('PUT', `/playthroughs/${main}/items`, { token: alice, body: { itemNos: [10, 9999], collected: true } });
+    assert.equal(r.status, 404);
+    assert.deepEqual(await collectedIn(tpId, main), [1], 'item 10 was not checked either');
+  });
+
+  it('rejects bad input and other people', async () => {
+    assert.equal((await call('PUT', `/playthroughs/${main}/items`, { token: alice, body: { itemNos: [], collected: true } })).status, 400);
+    assert.equal((await call('PUT', `/playthroughs/${main}/items`, { token: alice, body: { itemNos: [2], collected: 'yes' } })).status, 400);
+    assert.equal((await call('PUT', `/playthroughs/${main}/items`, { token: bob, body: { itemNos: [2], collected: true } })).status, 404);
+  });
+});
+
 describe("other people's saves", () => {
   it("can't be read, changed, renamed or deleted (404, as if they don't exist)", async () => {
     assert.equal((await call('GET', `/games/${tpId}/items?playthrough=${main}`, { token: bob })).status, 404);

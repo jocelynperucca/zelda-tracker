@@ -4,6 +4,7 @@ import ProgressRing from './ProgressRing'
 import NextItem from './NextItem'
 import SaveBar from './SaveBar'
 import Hint from './Hint'
+import TypeIcon from './TypeIcon'
 import { typeRank, typeClass } from './types'
 import { readSave, writeSave, readStatsPicks, writeStatsPicks } from './savePrefs'
 
@@ -62,18 +63,61 @@ function Checklist({ gameId, onBack, onOpenStats, onAuthError }) {
     return () => { current = false }
   }, [gameId, playthroughId, handleError])
 
-  // Flip one item's collected flag in our local copy, and keep the save's count in step.
-  function setCollected(itemNo, collected) {
+  // Set the collected flag on some items in our local copy, and keep the save's count in step.
+  function setManyCollected(itemNos, collected) {
+    const set = new Set(itemNos)
     setData((prev) => ({
       ...prev,
       locations: prev.locations.map((loc) => ({
         ...loc,
-        items: loc.items.map((item) => (item.itemNo === itemNo ? { ...item, collected } : item)),
+        items: loc.items.map((item) => (set.has(item.itemNo) ? { ...item, collected } : item)),
       })),
     }))
     setPlaythroughs((prev) =>
-      prev.map((p) => (p.id === playthroughId ? { ...p, collected: p.collected + (collected ? 1 : -1) } : p))
+      prev.map((p) => (p.id === playthroughId ? { ...p, collected: p.collected + (collected ? 1 : -1) * set.size } : p))
     )
+  }
+  const setCollected = (itemNo, collected) => setManyCollected([itemNo], collected)
+
+  // "Check all" / "Uncheck all" for one location, with an Undo message afterwards.
+  const [toast, setToast] = useState(null) // { text, undo }
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(null), 7000) // the Undo offer lasts 7 seconds
+    return () => clearTimeout(timer)
+  }, [toast])
+
+  async function saveMany(itemNos, collected) {
+    const { changed } = await api(`/playthroughs/${playthroughId}/items`, { method: 'PUT', body: { itemNos, collected } })
+    return changed
+  }
+
+  async function markLocation(loc, items, collected) {
+    const itemNos = items.filter((i) => i.collected !== collected).map((i) => i.itemNo)
+    if (itemNos.length === 0) return
+    setManyCollected(itemNos, collected) // show it right away
+    setError(null)
+    try {
+      const changed = await saveMany(itemNos, collected)
+      const verb = collected ? 'Checked' : 'Unchecked'
+      setToast({
+        text: `${verb} ${changed.length} ${changed.length === 1 ? 'item' : 'items'} in ${loc.name}`,
+        undo: async () => {
+          setToast(null)
+          setManyCollected(changed, !collected)
+          try {
+            await saveMany(changed, !collected)
+          } catch (err) {
+            setManyCollected(changed, collected)
+            setError(`Couldn't undo: ${err.message}`)
+          }
+        },
+      })
+    } catch (err) {
+      setManyCollected(itemNos, !collected) // saving failed → put the checkboxes back
+      if (err.status === 401) onAuthError()
+      else setError(`Couldn't save ${loc.name}: ${err.message}`)
+    }
   }
 
   async function toggle(item) {
@@ -245,6 +289,15 @@ function Checklist({ gameId, onBack, onOpenStats, onAuthError }) {
                   </span>
                   <span className="count">{done} / {inType.length}</span>
                 </summary>
+                <div className="location-actions">
+                  {complete ? (
+                    <button className="link" onClick={() => markLocation(loc, inType, false)}>Uncheck all</button>
+                  ) : (
+                    <button className="link" onClick={() => markLocation(loc, inType, true)}>
+                      Check all ({inType.length - done} left)
+                    </button>
+                  )}
+                </div>
                 <ul>
                   {loc.shown.map((item) => (
                     <li key={item.itemNo}>
@@ -255,7 +308,7 @@ function Checklist({ gameId, onBack, onOpenStats, onAuthError }) {
                           <span className="item-name">{item.name}</span>
                           <Hint hint={item.hint} mode={hintMode} revealed={revealed.has(item.itemNo)} onReveal={() => reveal(item.itemNo)} />
                         </span>
-                        <span className={`type-tag ${typeClass(item.type)}`}>{item.type}</span>
+                        <span className={`type-tag ${typeClass(item.type)}`}><TypeIcon type={item.type} size={12} /><span className="type-name">{item.type}</span></span>
                       </label>
                     </li>
                   ))}
@@ -273,7 +326,7 @@ function Checklist({ gameId, onBack, onOpenStats, onAuthError }) {
             .map(([type, c]) => (
               <div key={type} className={`progress-row ${typeClass(type)}`}>
                 <div className="progress-label">
-                  <span><span className="dot" aria-hidden="true" />{type}</span>
+                  <span className="progress-name"><TypeIcon type={type} />{type}</span>
                   <span className="num">{c.collected} / {c.total}</span>
                 </div>
                 <span className="bar"><span style={{ width: `${(c.collected / c.total) * 100}%` }} /></span>
@@ -288,6 +341,14 @@ function Checklist({ gameId, onBack, onOpenStats, onAuthError }) {
           </div>
         </aside>
       </div>
+
+      {toast && (
+        <div className="toast" role="status">
+          <span>{toast.text}</span>
+          <button className="link" onClick={toast.undo}>Undo</button>
+          <button className="link toast-close" onClick={() => setToast(null)} aria-label="Dismiss">✕</button>
+        </div>
+      )}
     </section>
   )
 }

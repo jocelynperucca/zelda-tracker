@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Triforce from './Triforce'
 import Hint from './Hint'
+import TypeIcon from './TypeIcon'
 import { typeClass } from './types'
 
 
@@ -76,7 +77,7 @@ function NextItem({ locations, onToggle, hintMode = 'show' }) {
           <span className="muted small">#{position} of {ordered.length}</span>
         </div>
         <h2 className="next-name">{next.name}</h2>
-        <span className={`type-tag ${typeClass(next.type)}`}>{next.type}</span>
+        <span className={`type-tag ${typeClass(next.type)}`}><TypeIcon type={next.type} size={12} /><span className="type-name">{next.type}</span></span>
         <p className="next-hint">
           <Hint
             hint={next.hint}

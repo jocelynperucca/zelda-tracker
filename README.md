@@ -15,7 +15,8 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 - **Accounts:** register and log in. Each user's progress is separate. Every password box has a Show / Hide button, and the Account page (click your username) lets you change your password or sign out your other devices.
 - **Saves:** keep several playthroughs of the same game (e.g. "Main" and "Randomizer"), each with its own checklist. You can create, rename, switch and delete them.
 - **Game list:** shows a progress ring for each game, based on your most recently played save.
-- **Checklist:** items are grouped by location in playthrough order. Each item has a hint for where to find it.
+- **Checklist:** items are grouped by location in playthrough order. Each item has a hint for where to find it and a small icon for its type (on phones the tag shrinks to just the icon).
+- **Check all / Uncheck all:** each location has a button to tick (or untick) every item in it at once, respecting the Type filter. A message pops up with **Undo** for 7 seconds, which puts back exactly the items that changed.
 - **Progress panel:** shows a counter for each item type (e.g. Heart Piece 12 / 45) plus an overall count.
 - **Search, Type filter and Hide collected:** find an item by name, hint or place, or show only one type.
 - **Show next item:** shows one card at a time with the next item you haven't collected in playthrough order. You can mark it with Got it, Undo or Skip for now.
@@ -78,7 +79,7 @@ The phone only talks to the React dev server. Vite passes `/api` requests on to 
 | `npm run db:seed` | Build `db/seed.sql` from the CSVs and load it (keeps progress) |
 | `npm run dev` | Start the API and the React app together |
 | `npm run dev:phone` | Same as `dev`, but the React app is also reachable from other devices on your network |
-| `npm test` | Run the 42 API tests against a separate, temporary `zelda_test` database (your data is never touched) |
+| `npm test` | Run the 46 API tests against a separate, temporary `zelda_test` database (your data is never touched) |
 
 ## API
 
@@ -100,6 +101,7 @@ All routes except register and login need an `Authorization: Bearer <token>` hea
 | GET | `/api/stats?playthroughs=ID,ID&game=ID&tz=America/Denver` | Everything on the Stats page, for the picked save in each game (the most recent save for any game not listed); `game` limits it to one game; `tz` sets which days count as "today" |
 | POST | `/api/playthroughs/:id/items/:itemNo/collect` | Mark an item collected in that save (safe to repeat) |
 | DELETE | `/api/playthroughs/:id/items/:itemNo/collect` | Unmark it |
+| PUT | `/api/playthroughs/:id/items` | Check or uncheck several items at once: `{ "itemNos": [1, 2, 3], "collected": true }`. Returns `changed`, the items whose state actually changed (used for Undo). All-or-nothing if any item isn't in that game |
 
 ### How login works
 

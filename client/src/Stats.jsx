@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import { typeRank, typeClass } from './types'
+import TypeIcon from './TypeIcon'
 import { writeSave, readStatsPicks, writeStatsPicks } from './savePrefs'
 
 const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0)
@@ -167,7 +168,7 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
             .map((t) => (
               <div key={t.type} className={`progress-row ${typeClass(t.type)}`}>
                 <div className="progress-label">
-                  <span><span className="dot" aria-hidden="true" />{t.type}</span>
+                  <span className="progress-name"><TypeIcon type={t.type} />{t.type}</span>
                   <span className="num">{t.collected} / {t.total}</span>
                 </div>
                 <span className="bar" aria-hidden="true"><span style={{ width: `${pct(t.collected, t.total)}%` }} /></span>
@@ -207,7 +208,7 @@ function Stats({ initialGame = null, onOpenGame, onAuthError }) {
               <ul className="recent-list" tabIndex={0} aria-label="Recently collected items">
                 {recent.map((r, i) => (
                   <li key={i}>
-                    <span className={`dot ${typeClass(r.type)}`} aria-hidden="true" />
+                    <span className={`recent-icon ${typeClass(r.type)}`}><TypeIcon type={r.type} /></span>
                     <span className="recent-name">{r.name}</span>
                     <span className="muted small">{one ? '' : `${r.short_name} · `}{r.save} · {timeAgo(r.collected_at)}</span>
                   </li>
