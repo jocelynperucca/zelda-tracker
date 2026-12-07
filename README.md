@@ -10,7 +10,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 
 ## Features
 
-- **Accounts:** register and log in. Each user's progress is separate.
+- **Accounts:** register and log in. Each user's progress is separate. Every password box has a Show / Hide button, and the Account page (click your username) lets you change your password.
 - **Saves:** keep several playthroughs of the same game (e.g. "Main" and "Randomizer"), each with its own checklist. You can create, rename, switch and delete them.
 - **Game list:** shows a progress ring for each game, based on your most recently played save.
 - **Checklist:** items are grouped by location in playthrough order. Each item has a hint for where to find it.
@@ -83,6 +83,7 @@ All routes except register and login need an `Authorization: Bearer <token>` hea
 | POST | `/api/auth/register` | Create an account, returns a token |
 | POST | `/api/auth/login` | Log in with username or email, returns a token |
 | GET | `/api/auth/me` | The logged-in user |
+| POST | `/api/auth/change-password` | `{ "currentPassword", "newPassword" }`. The current password must be right (wrong one: 403); the new one needs 8+ characters |
 | GET | `/api/games` | Every game with `collected / total` for your most recent save, and how many saves you have |
 | GET | `/api/games/:gameId/playthroughs` | Your saves for a game, each with its collected count (makes "Main" the first time) |
 | POST | `/api/games/:gameId/playthroughs` | Start a new save: `{ "name": "Randomizer" }` |
@@ -91,6 +92,13 @@ All routes except register and login need an `Authorization: Bearer <token>` hea
 | DELETE | `/api/playthroughs/:id` | Delete a save and its checklist |
 | POST | `/api/playthroughs/:id/items/:itemNo/collect` | Mark an item collected in that save (safe to repeat) |
 | DELETE | `/api/playthroughs/:id/items/:itemNo/collect` | Unmark it |
+
+### How login works
+
+- **Passwords** are stored only as bcrypt hashes (cost 10), never as plain text. A wrong username and a wrong password get the same error, so the login form doesn't reveal which usernames exist.
+- **Logging in** returns a JWT signed with `JWT_SECRET`. It holds the user's id and name and **expires after 7 days**.
+- **Where it's kept:** the React app stores the token in the browser's `localStorage` and sends it as `Authorization: Bearer <token>` on every request. Logging out deletes it. This is simple and works on phones, but any script running on the page could read it. An `httpOnly` cookie would hide it from scripts, at the cost of needing CSRF protection.
+- **Known limitation:** tokens are stateless, so changing your password doesn't sign out other devices that already have a token; they stay logged in until it expires. Fixing that would mean storing a "password changed at" time and rejecting older tokens.
 
 ## Database
 

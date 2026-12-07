@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api } from './api'
 import Triforce from './Triforce'
+import PasswordInput from './PasswordInput'
 
 // One form that switches between "Log in" and "Create account".
 function Login({ onLoggedIn }) {
@@ -52,8 +53,7 @@ function Login({ onLoggedIn }) {
 
           <label>
             Password
-            <input
-              type="password"
+            <PasswordInput
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={isRegister ? 'new-password' : 'current-password'}

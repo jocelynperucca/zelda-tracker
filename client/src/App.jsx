@@ -3,6 +3,7 @@ import { api, getToken, setToken } from './api'
 import Login from './Login'
 import GameList from './GameList'
 import Checklist from './Checklist'
+import Account from './Account'
 import Triforce from './Triforce'
 import './App.css'
 
@@ -10,6 +11,10 @@ function App() {
   const [user, setUser] = useState(null)
   const [checkingLogin, setCheckingLogin] = useState(Boolean(getToken()))
   const [selectedGameId, setSelectedGameId] = useState(null) // null = show the game list
+  const [showAccount, setShowAccount] = useState(false)
+
+  // Going home (logo or "All games") always shows the game list
+  const goHome = () => { setSelectedGameId(null); setShowAccount(false) }
 
   // If a token was saved from last time, ask the server who it belongs to.
   useEffect(() => {
@@ -29,6 +34,7 @@ function App() {
     setToken(null)
     setUser(null)
     setSelectedGameId(null)
+    setShowAccount(false)
   }, [])
 
   if (checkingLogin) {
@@ -44,20 +50,28 @@ function App() {
   return (
     <main className="app">
       <header className="topbar">
-        <button className="brand" onClick={() => setSelectedGameId(null)}>
+        <button className="brand" onClick={goHome}>
           <Triforce size={26} />
           <span>Zelda Item Tracker</span>
         </button>
         <div className="user">
-          <span className="user-pill">{user.username}</span>
+          <button
+            className={showAccount ? 'user-pill active' : 'user-pill'}
+            onClick={() => setShowAccount(true)}
+            title="Account settings"
+          >
+            {user.username}
+          </button>
           <button className="link" onClick={logOut}>Log out</button>
         </div>
       </header>
 
-      {selectedGameId === null ? (
+      {showAccount ? (
+        <Account user={user} onBack={goHome} onAuthError={logOut} />
+      ) : selectedGameId === null ? (
         <GameList onSelect={setSelectedGameId} onAuthError={logOut} />
       ) : (
-        <Checklist gameId={selectedGameId} onBack={() => setSelectedGameId(null)} onAuthError={logOut} />
+        <Checklist gameId={selectedGameId} onBack={goHome} onAuthError={logOut} />
       )}
     </main>
   )

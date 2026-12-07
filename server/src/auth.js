@@ -90,6 +90,38 @@ authRouter.post('/login', async (req, res) => {
   }
 });
 
+// POST /api/auth/change-password  { currentPassword, newPassword }
+// The current password must be right, so someone who finds an unlocked,
+// logged-in browser can't lock the owner out.
+authRouter.post('/change-password', requireAuth, async (req, res) => {
+  const currentPassword = req.body.currentPassword || '';
+  const newPassword = req.body.newPassword || '';
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ message: 'Enter your current password and a new one' });
+  }
+  if (newPassword.length < 8) return res.status(400).json({ message: 'New password must be at least 8 characters' });
+
+  try {
+    const result = await pool.query('SELECT password_hash FROM users WHERE id = $1', [req.user.id]);
+    if (result.rows.length === 0) return res.status(401).json({ message: 'Account not found' });
+
+    // 403, not 401: a typo shouldn't make the app think the login expired and log you out
+    if (!(await bcrypt.compare(currentPassword, result.rows[0].password_hash))) {
+      return res.status(403).json({ message: 'Your current password is wrong' });
+    }
+    if (await bcrypt.compare(newPassword, result.rows[0].password_hash)) {
+      return res.status(400).json({ message: 'The new password must be different from the current one' });
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 10);
+    await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [passwordHash, req.user.id]);
+    res.json({ message: 'Password changed' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not change the password' });
+  }
+});
+
 // GET /api/auth/me — who does this token belong to? (Also catches tokens
 // for accounts that have since been deleted.)
 authRouter.get('/me', requireAuth, async (req, res) => {
