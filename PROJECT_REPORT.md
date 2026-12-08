@@ -21,9 +21,17 @@ https://github.com/user-attachments/assets/5a3c6ee9-eefb-4a0d-817a-72d5ef54bdea
 
 ## What Did I Learn?
 
-1. It's important to design first to amek implementation easier
-2. Docker is crucial to testing locally
-3. How to web scrape to get data and verify
+1. **Designing first makes building much easier.** I drew the ERD before writing any code, and because items are numbered per game with composite keys, adding Twilight Princess, Majora's Mask, The Wind Waker, Skyward Sword and Breath of the Wild never needed a database change. Each new game was just a new CSV file.
+
+2. **Docker makes local testing easy and safe.** PostgreSQL runs in a Docker container, so anyone can start the same database with one command. My automated tests build a separate throwaway database, run, and delete it, so testing never touches real accounts.
+
+3. **How to collect data from the web and verify it.** I pulled item data from the Zeldapedia API and guide sites, checked each site's `robots.txt` first, and skipped sites that block automated access. I learned not to trust one source: every item is checked against two. That caught real mistakes, like an item filed under the wrong island, and Heart Pieces I had drafted from memory in places that don't have one.
+
+4. **Peer review catches design flaws early.** A classmate asked what happens if you replay a game. My design tracked progress per user and game, so there was no way to keep two saves. Adding a `playthroughs` table was easy then, but would have been painful later.
+
+5. **A live database needs migrations, not rebuilds.** Once real accounts existed, rebuilding the tables would have deleted everyone's progress. I learned to change the database in place with numbered migration files that run inside a transaction, so a failed change leaves nothing half-done.
+
+6. **Testing finds bugs I wouldn't have noticed.** Automated API tests and browser screenshots at phone size caught a panel covering the checklist on phones, a filter that opened every dropdown, and a color that was too faint to read.
 
 ## How I Used AI To Build My Project
 
@@ -40,6 +48,8 @@ https://github.com/user-attachments/assets/5a3c6ee9-eefb-4a0d-817a-72d5ef54bdea
 This project is interesting to me because it allowed me to combine one of my interests and my knowledge that I was able to gain about databases throughout this class. It was interesting to see the project come together start to finish, from designing the ERD to adding the last game. It was interesting to think about setting up a database for a real world scenario and think about each edge case and account for it. This helped a lot while writing the SQL for the tables and made the rest of the process go smoothly.
 
 It was also very interesting to test out and use Docker for local purposes. I liked figuring out how to set it up, how to get the databse to run locally there, and how to connect that to local host. It helped to be able to interact with the web app and see the front end and database interactions in real time. This helped with testing and knowing for sure if things were working.
+
+Lastly, it was interesting to me because it is something that I would actually use. Instead of just another school project where I might use it for a little bit, it is something I can see myself going back to and using frequently. It was really cool to see during the semester that something I was learning in my classes could be used to make something so useful and fun!
 
 ## Failover, Scaling, Performance, Authentication and Concurrency
 
