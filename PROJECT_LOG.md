@@ -50,6 +50,7 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-11-23 | 1.5 | API routes, login, game list, checklist with collect/uncollect |
 | 2026-11-27 | 2.0 | Presentation deck, Zelda redesign, "Show next item" feature |
 | 2026-11-29 | 3.5 | Presentation: database slides and rewording |
+| 2026-11-30 | 1.5 | Gave my presentation and demo; listened to classmates' presentations and got peer feedback |
 | 2026-12-06 | 2.0 | Twilight Princess (188 items), OoT Gold Skulltulas, filter, search, mobile check |
 | 2026-12-06 | 1.0 | Peer-review features (saves, location order, spoiler-free hints), Majora's Mask |
 | 2026-12-06 | 1.0 | Change password, Show/Hide password, setup guide |
@@ -58,7 +59,7 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 1.5 | Check all / Uncheck all per location with Undo, item type icons |
 | 2026-12-06 | 2.0 | Breath of the Wild (167 items): shrines, towers, Divine Beasts, memories |
 | 2026-12-07 | 0.5 | Light and dark mode with a contrast-checked light palette |
-| **Total** | **24.5** | |
+| **Total** | **26.0** | |
 
 ---
 
@@ -269,6 +270,30 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 - README setup steps and the final report (due Dec 10).
 - Collaboration hours for the Collaboration and Reviews PDF.
 - ~~Check the remaining unverified rows~~ Done: all 400 items are verified (a third source for 9, and my own checks for the last 4 OoT Skulltulas).
+
+### 2026-11-30 — Presentation and peer feedback (1.5 hr)
+
+**What I did**
+- **Gave my presentation in class**, including a live demo of the tracker: logging in, picking a game, checking items off, and "Show next item".
+- **Listened to my classmates' presentations** and gave feedback on their projects.
+- **Got peer feedback on mine.** Reviewers suggested:
+  - a `playthroughs` table so one person can keep several saves of the same game
+  - a `sort_order` column on locations, so playthrough order isn't tied to the location's id
+  - a "discover" mode that hides hints
+  - making check/uncheck safe to repeat
+  - documenting where the login token is stored
+  - supporting other games
+
+  They also asked about game #2 and entering data from CSV files.
+
+**What I learned / decided**
+- **Explaining the design out loud showed me its weak spots.** Tracking progress by user + game sounded fine until a reviewer asked about replaying a game, and then the missing saves table was obvious.
+- **Seeing other projects helped too.** Watching how classmates presented their designs and demos gave me ideas for explaining mine in the final report.
+- I sorted the feedback into "already done" and "worth building". I built the saves table, location order and spoiler-free hints on 12/6 (see that entry).
+
+**Next steps**
+- Turn the feedback into features.
+- Count this session toward the Collaboration and Reviews hours.
 
 ### 2026-11-29 — Presentation: database slides (3.5 hr)
 
