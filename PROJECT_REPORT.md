@@ -17,4 +17,6 @@ My project is a Zelda Item Tracker which is a web app for tracking collectibles 
 
 ## Demo Video
 
-[Watch the demo video here](docs/demo.mp4)
+https://github.com/user-attachments/assets/5a3c6ee9-eefb-4a0d-817a-72d5ef54bdea
+
+
