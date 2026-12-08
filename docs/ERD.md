@@ -27,6 +27,7 @@ erDiagram
         varchar short_name
         int release_year
         varchar console
+        varchar cover_image_url "optional, not used yet"
     }
     locations {
         int game_id PK, FK
@@ -37,6 +38,7 @@ erDiagram
     item_types {
         int id PK
         varchar name UK
+        varchar icon_url "optional, not used yet"
     }
     items {
         int game_id PK, FK
@@ -62,6 +64,8 @@ erDiagram
         timestamp collected_at
     }
 ```
+
+The same diagram as an image, for documents that can't draw Mermaid: [erd-current.png](erd-current.png). (`schema_migrations`, which only records which migrations have run, is left out of the diagram.)
 
 ### Original design (before review)
 
