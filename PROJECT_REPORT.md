@@ -37,7 +37,9 @@ https://github.com/user-attachments/assets/5a3c6ee9-eefb-4a0d-817a-72d5ef54bdea
 
 ## Why This Project Is Interesting To Me
 
-##
+This project is interesting to me because it allowed me to combine one of my interests and my knowledge that I was able to gain about databases throughout this class. It was interesting to see the project come together start to finish, from designing the ERD to adding the last game. It was interesting to think about setting up a database for a real world scenario and think about each edge case and account for it. This helped a lot while writing the SQL for the tables and made the rest of the process go smoothly.
+
+It was also very interesting to test out and use Docker for local purposes. I liked figuring out how to set it up, how to get the databse to run locally there, and how to connect that to local host. It helped to be able to interact with the web app and see the front end and database interactions in real time. This helped with testing and knowing for sure if things were working.
 
 ## Failover, Scaling, Performance, Authentication and Concurrency
 
