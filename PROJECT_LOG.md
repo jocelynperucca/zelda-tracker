@@ -57,11 +57,32 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 1.0 | Skyward Sword, second sources for every item, clearer hints |
 | 2026-12-06 | 1.5 | Check all / Uncheck all per location with Undo, item type icons |
 | 2026-12-06 | 2.0 | Breath of the Wild (167 items): shrines, towers, Divine Beasts, memories |
-| **Total** | **24.0** | |
+| 2026-12-07 | 0.5 | Light and dark mode with a contrast-checked light palette |
+| **Total** | **24.5** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-07 — Light and dark mode (0.5 hr)
+
+**What I did**
+- **Theme toggle:** a sun/moon button in the top bar and on the login page. It follows the device's light/dark setting until you pick one, then remembers your choice in `localStorage`.
+- **No flash on load:** a few lines in `index.html` set the theme before React starts, so the page never shows the wrong colors first. The phone's address-bar color follows the theme too.
+- **"Hyrule by day" palette:** parchment background, white panels, dark green text and a deeper gold. Almost every color was already a CSS variable, so light mode is one block that redefines them. The last hard-coded colors (hover, shadows, the error border) became variables too.
+- **Darker type colors in light mode:** I computed a darker version of each item type's color so tag text keeps at least 4.5:1 contrast on a light background.
+- **Fixes found while testing:**
+  - The dark-mode Heart Container tag was only 3.5:1, so I lightened it to 4.7:1.
+  - "Recently collected" on the Stats page stretched a single entry down the whole column (a layout bug that was already there).
+- **Tested:** 9 browser checks (follows the device, toggles, remembered after reload, a saved choice beats the device setting, no sideways scrolling on phones in either theme) and screenshots of every page in both themes. All 46 API tests still pass.
+
+**What I learned / decided**
+- **Design tokens pay off.** Because colors were variables from the start, adding a theme was mostly picking new values, not hunting through every CSS rule.
+- **A light theme isn't an inverted dark theme.** The pastel type colors that read well on dark green almost disappear on white, so each one needed a darker version, checked with a contrast calculation instead of by eye.
+- **Testing one theme can reveal bugs in the other.** The contrast audit I wrote for light mode also caught a dark-mode color that had been failing all along.
+
+**Next steps**
+- Final report and Collaboration PDF (due Dec 10).
 
 ### 2026-12-06 — Breath of the Wild (2.0 hr)
 
