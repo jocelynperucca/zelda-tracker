@@ -6,9 +6,11 @@ import Checklist from './Checklist'
 import Account from './Account'
 import Stats from './Stats'
 import Triforce from './Triforce'
+import { useTheme, ThemeToggle } from './theme'
 import './App.css'
 
 function App() {
+  const [theme, toggleTheme] = useTheme()
   const [user, setUser] = useState(null)
   const [checkingLogin, setCheckingLogin] = useState(Boolean(getToken()))
   const [selectedGameId, setSelectedGameId] = useState(null) // null = show the game list
@@ -49,7 +51,14 @@ function App() {
     )
   }
 
-  if (!user) return <main className="app"><Login onLoggedIn={handleLoggedIn} /></main>
+  if (!user) {
+    return (
+      <main className="app">
+        <div className="login-theme"><ThemeToggle theme={theme} onToggle={toggleTheme} /></div>
+        <Login onLoggedIn={handleLoggedIn} />
+      </main>
+    )
+  }
 
   return (
     <main className="app">
@@ -70,6 +79,7 @@ function App() {
             {user.username}
           </button>
           <button className="link" onClick={logOut}>Log out</button>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
       </header>
 

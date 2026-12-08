@@ -18,10 +18,16 @@
   --track: #233a33;
   --error: #ffb4a8;
   --error-bg: #3d1f1b;
+  --error-border: #6b3029;
+  --on-gold: #1b1405;     /* text and check marks drawn on gold */
+  --btn-top: #f0cc55;     /* primary button gradient */
+  --btn-bottom: #b8952c;
+  --hover: rgba(255, 255, 255, 0.03);
+  --shadow: rgba(0, 0, 0, 0.25);
 
   /* one color per item type */
   --t-heart-piece: #ef6b73;
-  --t-heart-container: #d94c5a;
+  --t-heart-container: #e37a85;
   --t-bottle: #7fd1e8;
   --t-song: #8fa8ff;
   --t-quest-item: #e2b93b;
@@ -45,6 +51,56 @@
   color-scheme: dark;
   font-family: var(--font-body);
   line-height: 1.5;
+}
+
+/* "Hyrule by day": parchment background, white panels, deep forest text.
+   Type colors are darker here so tag text keeps at least 4.5:1 contrast. */
+:root[data-theme="light"] {
+  --bg: #f3eddd;
+  --bg-glow: #fbf7ea;
+  --panel: #fffdf7;
+  --panel-raised: #ffffff;
+  --border: #ddd3bc;
+  --border-gold: rgba(138, 100, 16, 0.4);
+
+  --text: #1f2a24;
+  --muted: #5b6961;
+  --gold: #8a6410;
+  --gold-dim: #775710;
+  --green: #2c7a4a;
+  --track: #e8e0cc;
+  --error: #9b2c22;
+  --error-bg: #fbe6e1;
+  --error-border: #e2a397;
+  --on-gold: #ffffff;
+  --btn-top: #f0cc55;
+  --btn-bottom: #d9a92e;
+  --hover: rgba(60, 45, 10, 0.04);
+  --shadow: rgba(60, 45, 10, 0.1);
+
+  --t-heart-piece: #c42a35;
+  --t-heart-container: #a8202f;
+  --t-bottle: #16718a;
+  --t-song: #3a56d4;
+  --t-quest-item: #7f6310;
+  --t-inventory-item: #7542eb;
+  --t-equipment: #a05409;
+  --t-upgrade: #2c7545;
+  --t-hidden-skill: #4c6a98;
+  --t-poe-soul: #b91e97;
+  --t-golden-bug: #716709;
+  --t-gold-skulltula: #856020;
+  --t-mask: #c22f00;
+  --t-treasure-chart: #267469;
+  --t-triforce-shard: #826100;
+  --t-goddess-cube: #0069ae;
+  --t-gratitude-crystal: #c70040;
+  --t-shrine: #0066c9;
+  --t-sheikah-tower: #1d7268;
+  --t-champion-ability: #4f7313;
+  --t-memory: #7f642d;
+
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }

@@ -23,6 +23,7 @@ A web app for tracking collectibles in *The Legend of Zelda* games. Log in, pick
 - **Show next item:** shows one card at a time with the next item you haven't collected in playthrough order. You can mark it with Got it, Undo or Skip for now.
 - **Stats page** (top bar, or **View stats** on any checklist): for all games or one game at a time, items collected, games at 100% (or locations done for one game), this week and your streak; progress per game with a save picker; totals for each item type across all games; an "Almost done" list of places with 1–2 items left (tap to jump there); recent checkmarks; and a 30-day activity chart (with a table version).
 - **Spoiler-free hints:** set hints to Show, Tap to reveal, or Off. When hints are hidden, search skips hint text so it can't give anything away. The setting is remembered on each device.
+- **Light and dark mode:** the sun/moon button in the top bar (or on the login page) switches between "Hyrule at night" and a parchment "Hyrule by day" theme. It follows your device's setting until you pick one, then remembers your choice. Text in both themes meets the WCAG 4.5:1 contrast guideline, so light mode uses darker versions of each item type's color.
 - **Works on phones.** The layout switches to one column on narrow screens.
 
 ## Tech stack
