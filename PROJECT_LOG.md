@@ -70,7 +70,8 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 ### 2026-12-08 — Interviews and collaboration report (1.5 hr)
 
 **What I did**
-- Did the interviews and wrote the Collaboration and Reviews report.
+- **Prepared for and did my interview with Andrew, the TA.** We went through my ERD and system design together, from the tables and composite keys to how the React app, the Express API and PostgreSQL fit together.
+- **Wrote the Collaboration and Reviews report** from that interview and my peer feedback.
 
 ### 2026-12-08 — Final report (3.5 hr)
 
