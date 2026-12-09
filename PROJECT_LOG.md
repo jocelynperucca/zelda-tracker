@@ -59,11 +59,37 @@ Six tables: `users`, `games`, `locations`, `item_types`, `items`, `user_items`. 
 | 2026-12-06 | 1.5 | Check all / Uncheck all per location with Undo, item type icons |
 | 2026-12-06 | 2.0 | Breath of the Wild (167 items): shrines, towers, Divine Beasts, memories |
 | 2026-12-07 | 0.5 | Light and dark mode with a contrast-checked light palette |
-| **Total** | **26.0** | |
+| 2026-12-08 | 3.5 | Final report (`PROJECT_REPORT.md`) |
+| 2026-12-08 | 1.5 | Interviews and the Collaboration and Reviews report |
+| **Total** | **31.0** | |
 
 ---
 
 ## Log Entries
+
+### 2026-12-08 — Interviews and collaboration report (1.5 hr)
+
+**What I did**
+- Did the interviews and wrote the Collaboration and Reviews report.
+
+### 2026-12-08 — Final report (3.5 hr)
+
+**What I did**
+- **Wrote the final report** (`PROJECT_REPORT.md`) with every required section:
+  - project summary
+  - diagrams: the starting ERD, the final ERD and the wireframe
+  - the demo video
+  - what I learned
+  - whether the project uses AI, and how I used AI to build it
+  - why the project interests me
+  - failover, scaling, performance, authentication and concurrency
+- **Exported the final ERD as an image** (`docs/erd-current.png`) so it shows up in the report next to the original, and added two optional columns that were missing from the diagram.
+- Attached the demo video through GitHub so it plays right in the report.
+
+**What I learned / decided**
+- **Be honest about what isn't built.** The app has no failover and no login rate limiting. The report says so and explains what I'd add, instead of overstating it.
+- **Writing the report was a good review.** Explaining authentication, concurrency and scaling made me go back through how the code actually handles them.
+
 
 ### 2026-12-07 — Light and dark mode (0.5 hr)
 
